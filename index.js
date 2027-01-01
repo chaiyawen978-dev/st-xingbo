@@ -1,7 +1,7 @@
 // 星博 · 微博×爱豆（界面在 app.html，用 iframe 打开，样式不受酒馆主题影响）
 (function () {
 'use strict';
-const VER = '1.0.0';
+const VER = '1.1.0';
 const BASE = (() => {
     const t = [...document.querySelectorAll('script[src*="st-xingbo"],link[href*="st-xingbo"]')].map(x => x.src || x.href)[0] || (document.currentScript && document.currentScript.src);
     return t ? t.replace(/[^/]*(\?.*)?$/, '') : '/scripts/extensions/third-party/st-xingbo/';
@@ -133,6 +133,49 @@ function tick() {
     grip.className = s.state === 'run' ? 'run' : (s.done && s.done !== seenDone) ? 'done' : '';
 }
 
+
+/* ---------- 聊天时右上角弹提醒 ---------- */
+function popCSS() {
+    if (document.getElementById('xingbo-pop-css')) return;
+    const st = document.createElement('style'); st.id = 'xingbo-pop-css';
+    st.textContent = `#xingbo-pops{position:fixed;top:calc(12px + env(safe-area-inset-top));right:10px;z-index:2147482990;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none}
+.xingbo-pop{pointer-events:auto;background:#fff;color:#111;border:1px solid #eee;border-radius:14px;box-shadow:0 6px 22px rgba(0,0,0,.12);padding:9px 12px;max-width:min(78vw,300px);font:13.5px/1.45 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;gap:8px;align-items:flex-start;cursor:pointer;animation:xingboIn .25s ease}
+.xingbo-pop b{flex:none;font-size:11px;font-weight:700;color:#fff;background:#111;border-radius:6px;padding:1px 6px;margin-top:1px}
+.xingbo-pop b.hot{background:#ff4d4f}
+@keyframes xingboIn{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}`;
+    document.head.appendChild(st);
+}
+function pop(items) {
+    if (!items || !items.length) return;
+    popCSS();
+    let box = document.getElementById('xingbo-pops');
+    if (!box) { box = document.createElement('div'); box.id = 'xingbo-pops'; document.body.appendChild(box); }
+    items.forEach((x, i) => setTimeout(() => {
+        const d = document.createElement('div'); d.className = 'xingbo-pop';
+        const t = String(x.type || '星博');
+        d.innerHTML = `<b class="${/爆|翻牌|同款/.test(t) ? 'hot' : ''}"></b><span></span>`;
+        d.querySelector('b').textContent = t; d.querySelector('span').textContent = String(x.txt || '');
+        d.addEventListener('click', e => { e.stopPropagation(); d.remove(); open('msg:notice'); });
+        box.appendChild(d);
+        setTimeout(() => { d.style.transition = 'opacity .4s'; d.style.opacity = '0'; setTimeout(() => d.remove(), 450); }, 5200);
+    }, i * 700));
+}
+let recvN = 0, pulsing = false;
+function popN() { try { const s = JSON.parse(localStorage.getItem('xb-set') || '{}'); return s.popN == null ? 4 : +s.popN || 0; } catch (e) { return 4; } }
+async function onRecv() {
+    const n = popN(); if (!n || pulsing || mode === 'full') return;
+    recvN++; if (recvN % n) return;
+    pulsing = true;
+    try {
+        mount();
+        for (let k = 0; k < 40 && !fw(); k++) await new Promise(r => setTimeout(r, 250));
+        await new Promise(r => setTimeout(r, 1200));
+        const f = fw(); if (!f || !f.pulse) return;
+        const items = await f.pulse();
+        if (mode !== 'full') pop(items);
+    } catch (e) { /* */ } finally { pulsing = false; }
+}
+
 window.addEventListener('popstate', () => {
     if (!armed || !isOpen() || mode === 'mini') return;
     armed = false; document.documentElement.style.overflow = '';
@@ -167,10 +210,11 @@ function init() {
         const c = window.SillyTavern.getContext();
         if (c.eventSource && c.eventTypes) {
             if (c.eventTypes.APP_READY) c.eventSource.on(c.eventTypes.APP_READY, ui);
+            if (c.eventTypes.MESSAGE_RECEIVED) c.eventSource.on(c.eventTypes.MESSAGE_RECEIVED, () => setTimeout(onRecv, 300));
             if (c.eventTypes.CHAT_CHANGED) c.eventSource.on(c.eventTypes.CHAT_CHANGED, () => { try { if (isOpen()) fw().refresh(); } catch (e) { /* */ } });
         }
     } catch (e) { /* */ }
-    window.XingboST = { open, close, minimize, miniClose, isMini: () => mode === 'mini', version: VER };
+    window.XingboST = { open, close, minimize, miniClose, pop, mode: () => mode, isMini: () => mode === 'mini', version: VER };
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
