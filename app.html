@@ -588,6 +588,7 @@ const EVENTS = {
     collapse: { n: '塌房危机', d: '公司声明、律师函', p: () => `突发事件：爱豆「${idolName()}」陷入「塌房」风波（传闻、造谣或误会），公司/工作室发澄清声明和律师函，粉丝分成相信派和脱粉派。` },
     expose: { n: '恋爱曝光', d: '被狗仔拍到，全网爆炸', p: () => idolIsUser() ? `重大事件：狗仔曝光爱豆${userName()}的恋情（照片里对象是${charName()}，脸模糊但有细节），全网爆炸，热搜爆，公司回应，粉丝崩溃/祝福/扒人。` : `重大事件：狗仔曝光爱豆${charName()}的恋情（照片里是TA和一个女生/男生，也就是${userName()}，脸模糊但被扒出细节），全网爆炸，热搜爆，粉丝扒「嫂子」是谁，公司回应，CP 粉狂欢，唯粉崩溃。` },
     annual: { n: '年度盘点', d: '年终数据、获奖、回顾', p: () => `年度盘点：爱豆「${idolName()}」的年度回顾——全年作品、数据、奖项、名场面、粉丝年度关键词，官方和粉丝都发长博。` },
+    taunt: { n: '嫂子下场', d: '你公开挑衅粉丝，全网找你', p: () => idolIsUser() ? `大事件：${charName()}公开下场挑衅${userName()}的粉丝，暗示两人关系，全网爆炸。` : `大事件：${userName()}（微博「${myNick()}」）以嫂子身份公开挑衅${charName()}的粉丝（晒只有恋人才知道的细节），唯粉集体破防冲主页、扒人、举报，CP 粉狂欢，营销号连夜发通稿，${charName()}${Math.random() < 0.5 ? '深夜点赞了那条微博，等于默认' : '暂时沉默，工作室称不回应'}。` },
     comeback: { n: '回归/新专辑', d: '预告、打投、冲榜', p: () => `大事件：爱豆「${idolName()}」官宣回归/新专辑/新剧，发预告，粉丝冲销量打投，榜单数据和对家对比。` },
 };
 async function runEvent(k) {
@@ -794,7 +795,7 @@ const PAGES = {
             title: '微博正文', right: `<button class="ib" data-shot="${p.id}" title="截图">${SV('camera')}</button>`,
             body: postHTML(p, { full: true }) + `<div class="gap"></div><div class="dtabs"><span>转发 ${num(p.rt)}</span><span class="on">评论 ${num(p.cm.length)}</span><span>赞 ${num(p.like)}</span><em>按热度</em></div><div class="cms">${p.cm.map((c, k) => `<div class="cm">${avatar(c.au, 's', c.au === myNick() ? 'me' : undefined)}<div class="b"><div class="cn ${c.idol ? 'vip' : ''}">${esc(c.au)}${c.idol ? '<span class="vb">V</span>' : ''}${c.au === p.au ? '<span class="tg">博主</span>' : ''}${c.idol && c.au !== p.au ? '<span class="tg pk">翻牌</span>' : ''}${c.au === myNick() ? '<span class="tg">我</span>' : ''}</div><div class="ct">${c.reply ? `回复<span class="at">@${esc(c.reply)}</span>：` : ''}${rich(c.txt)}</div><div class="cmeta">${k < 3 ? (k + 1) * 7 + '分钟前' : ago(p.time)} · ${deviceOf(c.au).split('· ')[1] || ''}<span class="cl">${ICON.like}${c.lk || (c.lk = rnd(0, c.idol ? 9999 : 800))}</span></div></div></div>`).join('')}</div>`
                 + `<div class="btns" style="padding:0 14px 20px"><button class="btn sm gh" data-more-cm="${p.id}">加载更多评论</button><button class="btn sm gh" data-tochat="${p.id}">发到正文</button></div>`,
-            foot: `<div class="inbar"><input id="cmin" placeholder="${idolIsUser() ? '以爱豆身份回复…' : '以「' + esc(myNick()) + '」评论…'}"><button class="btn sm" data-send-cm="${p.id}">发送</button></div>`,
+            foot: `<div class="inbar"><input id="cmin" placeholder="${idolIsUser() ? '以爱豆身份回复…' : '以「' + esc(myNick()) + '」评论…'}">${idolIsUser() ? '' : `<button class="btn sm ${S.taunt ? '' : 'gh'}" data-taunt title="用嫂子口吻挑衅">嫂子</button>`}<button class="btn sm" data-send-cm="${p.id}">发送</button></div>`,
         };
     },
     hs: pg => {
@@ -849,7 +850,7 @@ ${u ? '' : bar('暴露值', m.expose, 100, 'rd', m.expose + '/100')}
 <button class="row" data-act="stories"><span class="t">经历（偶遇 / 颁奖 / 事件）</span><span class="v">${D.L.stories.length} ›</span></button>
 <button class="row" data-act="inv"><span class="t">收藏柜（周边 / 小卡）</span><span class="v">${(m.inv || []).length} ›</span></button>
 <div class="sec-t">触发事件</div>
-<div class="grid4" style="padding-top:0">${Object.entries(EVENTS).map(([k, e]) => `<button class="gi" data-ev="${k}"><span class="e">${({ scandal: SV('alert'), rival: SV('swords'), collapse: SV('house'), expose: SV('camera'), annual: SV('cal'), comeback: SV('disc') })[k]}</span>${e.n}</button>`).join('')}<button class="gi" data-act="encounter"><span class="e">${SV('walk')}</span>偶遇</button><button class="gi" data-act="award"><span class="e">${SV('trophy')}</span>颁奖典礼</button></div>
+<div class="grid4" style="padding-top:0">${Object.entries(EVENTS).map(([k, e]) => `<button class="gi" data-ev="${k}"><span class="e">${({ scandal: SV('alert'), taunt: SV('fire'), rival: SV('swords'), collapse: SV('house'), expose: SV('camera'), annual: SV('cal'), comeback: SV('disc') })[k]}</span>${e.n}</button>`).join('')}<button class="gi" data-act="encounter"><span class="e">${SV('walk')}</span>偶遇</button><button class="gi" data-act="award"><span class="e">${SV('trophy')}</span>颁奖典礼</button></div>
 ${u ? '<div class="sec-t">爱豆</div><button class="row" data-act="pr"><span class="t">舆情中心（黑热搜、撤热搜、声明、律师函）</span><span class="v">›</span></button>' : ''}
 <div class="sec-t">其它</div>
 <button class="row" data-settings><span class="t">设置（身份、团体、接口）</span><span class="v">›</span></button>
@@ -923,41 +924,51 @@ function closeSheet() { const m = $('#mask'); if (m) m.remove(); }
 function confirmBox(title, txt, ok, fn) { sheet(title, `<p>${esc(txt)}</p><div class="btns"><button class="btn" data-ok>${esc(ok)}</button><button class="btn gh" data-cancel>取消</button></div>`, b => { $('[data-ok]', b).onclick = () => { closeSheet(); fn(); }; $('[data-cancel]', b).onclick = closeSheet; }); }
 function askText(title, ph, cb, multi) { sheet(title, `${multi ? `<textarea id="askv" placeholder="${esc(ph)}"></textarea>` : `<input id="askv" placeholder="${esc(ph)}">`}<div class="btns"><button class="btn" data-ok>确定</button><button class="btn gh" data-cancel>取消</button></div>`, b => { const i = $('#askv', b); setTimeout(() => i.focus(), 50); $('[data-ok]', b).onclick = () => { const v = i.value.trim(); closeSheet(); if (v) cb(v); }; $('[data-cancel]', b).onclick = closeSheet; }); }
 function evMenu() {
-    sheet('触发事件', `<div class="grid4" style="padding:0">${Object.entries(EVENTS).map(([k, e]) => `<button class="gi" style="background:var(--chip)" data-ev="${k}"><span class="e">${({ scandal: SV('alert'), rival: SV('swords'), collapse: SV('house'), expose: SV('camera'), annual: SV('cal'), comeback: SV('disc') })[k]}</span>${e.n}</button>`).join('')}<button class="gi" style="background:var(--chip)" data-act="encounter"><span class="e">${SV('walk')}</span>偶遇</button><button class="gi" style="background:var(--chip)" data-act="award"><span class="e">${SV('trophy')}</span>颁奖典礼</button></div><p class="hint">事件会生成热搜、微博和公告，也会记进「经历」。</p>`);
+    sheet('触发事件', `<div class="grid4" style="padding:0">${Object.entries(EVENTS).map(([k, e]) => `<button class="gi" style="background:var(--chip)" data-ev="${k}"><span class="e">${({ scandal: SV('alert'), taunt: SV('fire'), rival: SV('swords'), collapse: SV('house'), expose: SV('camera'), annual: SV('cal'), comeback: SV('disc') })[k]}</span>${e.n}</button>`).join('')}<button class="gi" style="background:var(--chip)" data-act="encounter"><span class="e">${SV('walk')}</span>偶遇</button><button class="gi" style="background:var(--chip)" data-act="award"><span class="e">${SV('trophy')}</span>颁奖典礼</button></div><p class="hint">事件会生成热搜、微博和公告，也会记进「经历」。</p>`);
 }
 
 /* ================= 交互 ================= */
 async function commentOn(p, txt) {
+    const taunt = !idolIsUser() && S.taunt;
     p.cm.push({ au: myNick(), txt, idol: idolIsUser(), me: 1 }); drawPage();
+    if (taunt) { bump('expose', 8); }
     if (!idolIsUser() && p.type === 'idol') { bump('expose', 2); addExp(2, '评论'); }
     const flip = !idolIsUser() && Math.random() < Math.min(0.75, 0.12 + lv() * 0.03 + D.me.intim / 400);
-    const j = await ai(`微博：${p.au}：「${clip(p.txt, 300)}」\n已有评论：${p.cm.slice(-8).map(c => `${c.au}：${c.txt}`).join(' / ')}\n${idolIsUser() ? `爱豆本人（${idolName()}）刚回复了：「${txt}」，粉丝们炸了，疯狂回复。` : `「${myNick()}」刚评论：「${txt}」。${flip ? `这次爱豆「${idolName()}」会回复TA（翻牌，可以带点只有TA懂的偏爱，但别让别人看出来）。` : '爱豆这次没有回复。'}其他网友也可能回复TA或接着讨论。`}\n生成 3-5 条新评论，reply 填回复对象昵称（可空）。\n输出：{"cm":[{"au":"","txt":"","idol":false,"reply":""}]}`, '等评论');
+    const j = await ai(`微博：${p.au}：「${clip(p.txt, 300)}」\n已有评论：${p.cm.slice(-8).map(c => `${c.au}：${c.txt}`).join(' / ')}\n${idolIsUser() ? `爱豆本人（${idolName()}）刚回复了：「${txt}」，粉丝们炸了，疯狂回复。` : taunt ? `「${myNick()}」（其实就是${charName()}的秘密恋人，嫂子本人）刚在评论区用嫂子的口吻挑衅粉丝：「${txt}」。粉丝炸了：唯粉围攻骂人、冲TA主页扒信息、开小号举报，路人吃瓜，CP 粉（只磕${charName()}×${userName()}）起哄「正主下场了？」，营销号截图转发。${flip ? `爱豆「${idolName()}」会出来护着TA（点赞TA的评论、或回一句只有你们懂的话，粉丝更疯）。` : '爱豆暂时没出现，粉丝骂得更凶。'}生成 6-8 条新评论。` : `「${myNick()}」刚评论：「${txt}」。${flip ? `这次爱豆「${idolName()}」会回复TA（翻牌，可以带点只有TA懂的偏爱，但别让别人看出来）。` : '爱豆这次没有回复。'}其他网友也可能回复TA或接着讨论。`}\n生成 3-5 条新评论，reply 填回复对象昵称（可空）。\n输出：{"cm":[{"au":"","txt":"","idol":false,"reply":""}]}`, '等评论');
     const add = (j.cm || []).map(c => ({ au: String(c.au || '网友'), txt: String(c.txt || ''), idol: !!c.idol || c.au === idolName(), reply: c.reply || '' }));
     p.cm.push(...add);
     if (add.some(c => c.idol) && !idolIsUser()) { D.L.notice.unshift({ id: rid(), time: Date.now(), type: '翻牌', au: idolName(), txt: '回复了你的评论：' + add.find(c => c.idol).txt }); bump('intim', 3); addExp(6, '被翻牌'); notify('翻牌', `${idolName()}翻牌了你的评论`); }
     exposeCheck(); save();
 }
-function composeSheet(title, withPic, cb) {
-    sheet(title, `<textarea id="askv" placeholder="说点什么…"></textarea>${withPic ? '<input id="askp" placeholder="配图（可空）：写图里有什么，比如 新买的银色手链、咖啡杯" style="margin-top:8px">' : ''}<div class="btns"><button class="btn" data-ok>发送</button><button class="btn gh" data-cancel>取消</button></div>`, b => {
+function composeSheet(title, withPic, cb, tauntable) {
+    let tm = 0;
+    sheet(title, `${tauntable ? '<div class="seg" style="margin:0 0 10px" id="tmode"><button data-tm="0" class="on">普通</button><button data-tm="1">暗戳戳秀</button><button data-tm="2">嫂子挑衅</button></div><p class="hint" id="thint" style="margin:-4px 0 8px">普通粉丝发博</p>' : ''}<textarea id="askv" placeholder="说点什么…"></textarea>${withPic ? '<input id="askp" placeholder="配图（可空）：写图里有什么，比如 新买的银色手链、咖啡杯" style="margin-top:8px">' : ''}<div class="btns"><button class="btn" data-ok>发送</button><button class="btn gh" data-cancel>取消</button></div>`, b => {
         const i = $('#askv', b); setTimeout(() => i.focus(), 50);
-        $('[data-ok]', b).onclick = () => { const v = i.value.trim(); const pic = withPic ? $('#askp', b).value.trim() : ''; if (!v && !pic) return; closeSheet(); cb(v, pic); };
+        const hints = ['普通粉丝发博', '假装普通粉丝，其实在秀恩爱，只有懂的人看得出来', '明着以嫂子身份挑衅粉丝，会被围攻，暴露值大涨'];
+        const tmEl = $('#tmode', b); if (tmEl) tmEl.onclick = e => { const x = e.target.closest('[data-tm]'); if (!x) return; tm = +x.dataset.tm; $$('[data-tm]', b).forEach(y => y.classList.toggle('on', y === x)); $('#thint', b).textContent = hints[tm]; i.placeholder = tm === 2 ? '比如：他昨晚在我家打游戏到三点，你们还在等他直播？' : tm === 1 ? '比如：今天有人给我带了早餐，是谁我不说' : '说点什么…'; };
+        $('[data-ok]', b).onclick = () => { const v = i.value.trim(); const pic = withPic ? $('#askp', b).value.trim() : ''; if (!v && !pic) return; closeSheet(); cb(v, pic, tm); };
         $('[data-cancel]', b).onclick = closeSheet;
     });
 }
 async function compose(kind) {
     const who = kind === 'alt' ? (D.cfg.altNick || '小号') : myNick();
-    composeSheet(kind === 'chao' ? '在超话发帖' : kind === 'alt' ? '用小号发' : (idolIsUser() ? '以爱豆身份发微博' : '发微博'), true, safe(async (txt, pic) => {
+    composeSheet(kind === 'chao' ? '在超话发帖' : kind === 'alt' ? '用小号发' : (idolIsUser() ? '以爱豆身份发微博' : '发微博'), true, safe(async (txt, pic, tm) => {
+        tm = tm || 0;
         const p = mkPost({ au: who, type: kind === 'alt' ? 'alt' : (idolIsUser() && kind !== 'chao' ? 'idol' : 'fan'), txt, pics: pic ? [pic] : [], like: 0, rt: 0, cm: [] }, { mine: 1, time: Date.now() });
         const key = kind === 'chao' ? (S.chaoMode === 'cp' ? 'cp' : 'chao') : kind; D.L[key].unshift(p); render();
         if (kind === 'chao' && !idolIsUser()) addExp(3, '发帖');
         const same = !idolIsUser() && pic && kind !== 'alt' && Math.random() < 0.3 + D.me.expose / 200;
-        const j = await ai(`${who}${kind === 'alt' ? '（私密小号，几乎没人关注）' : idolIsUser() && kind !== 'chao' ? '（爱豆本人大号）' : kind === 'chao' ? '（在超话里）' : '（普通粉丝号）'}刚发了一条微博：「${txt}」${pic ? `，配图：${pic}` : ''}\n${kind === 'alt' ? (idolIsUser() ? `生成 0-2 条路人评论，${charName()}可能偶然刷到（看身份决定要不要评论）。` : '生成 0-2 条路人评论。') : idolIsUser() && kind !== 'chao' ? `生成 8 条评论：粉丝、路人、黑粉、CP 粉，${charName()}（${D.cfg.charRole}）可能用大号或小号来评论。` : `生成 4-6 条评论${Math.random() < 0.1 + lv() * 0.02 ? `，其中爱豆「${idolName()}」悄悄点赞或回复了（翻牌）` : ''}。`}${same ? `\n重点：有眼尖的网友发现配图里的东西和爱豆「${idolName()}」最近用过/穿过的是同款（或背景一样），评论区开始扒，有人怀疑博主就是嫂子。tongkuan 写同款是什么，hs 给 1-2 条相关热搜。` : ''}给出点赞数 like 和转发数 rt。\n输出：{"like":123,"rt":4,"tongkuan":"","hs":[{"t":"","heat":123456,"tag":"新"}],"cm":[{"au":"","txt":"","idol":false,"reply":""}]}`, '等评论');
+        const guard = tm === 2 && Math.random() < Math.min(0.8, 0.2 + D.me.intim / 150);
+        const tauntTxt = tm === 2 ? `\n重点：这条是嫂子本人（${userName()}，${charName()}的秘密恋人）明着挑衅粉丝。${`粉丝炸了：唯粉围攻骂人、冲TA主页扒信息、开小号举报，路人吃瓜，CP 粉（只磕${charName()}×${userName()}）起哄「正主下场了？」，营销号截图转发`}；转发评论暴涨（like 上万、rt 几千），生成 10 条评论，hs 给 2 条相关热搜（比如 #疑似${idolName()}恋人挑衅粉丝#）。${guard ? `${idolName()}本人点赞或评论了这条，护着TA（可以很隐晦也可以直接），全网更炸。` : ''}` : tm === 1 ? `\n重点：这条表面是普通粉丝日常，其实在暗戳戳秀恩爱（内容和${idolName()}最近动态对得上），少数眼尖网友起疑，大部分人没看出来。` : '';
+        const j = await ai(`${who}${kind === 'alt' ? '（私密小号，几乎没人关注）' : idolIsUser() && kind !== 'chao' ? '（爱豆本人大号）' : kind === 'chao' ? '（在超话里）' : '（普通粉丝号）'}刚发了一条微博：「${txt}」${pic ? `，配图：${pic}` : ''}\n${kind === 'alt' ? (idolIsUser() ? `生成 0-2 条路人评论，${charName()}可能偶然刷到（看身份决定要不要评论）。` : '生成 0-2 条路人评论。') : idolIsUser() && kind !== 'chao' ? `生成 8 条评论：粉丝、路人、黑粉、CP 粉，${charName()}（${D.cfg.charRole}）可能用大号或小号来评论。` : `生成 4-6 条评论${Math.random() < 0.1 + lv() * 0.02 ? `，其中爱豆「${idolName()}」悄悄点赞或回复了（翻牌）` : ''}。`}${same ? `\n重点：有眼尖的网友发现配图里的东西和爱豆「${idolName()}」最近用过/穿过的是同款（或背景一样），评论区开始扒，有人怀疑博主就是嫂子。tongkuan 写同款是什么，hs 给 1-2 条相关热搜。` : ''}${tauntTxt}给出点赞数 like 和转发数 rt。\n输出：{"like":123,"rt":4,"tongkuan":"","hs":[{"t":"","heat":123456,"tag":"新"}],"cm":[{"au":"","txt":"","idol":false,"reply":""}]}`, '等评论');
         p.like = +j.like || 0; p.rt = +j.rt || 0;
         p.cm.push(...(j.cm || []).map(c => ({ au: String(c.au || '网友'), txt: String(c.txt || ''), idol: !!c.idol || c.au === idolName(), reply: c.reply || '' })));
         if (p.cm.some(c => c.idol) && !idolIsUser()) { bump('intim', 3); addExp(6, '被翻牌'); notify('翻牌', `${idolName()}翻牌了你的微博`); }
+        if (tm === 2) { bump('expose', 25); if (j.hs) addHs(j.hs); p.taunt = 1; notify('爆', guard ? `${idolName()}下场护你了，全网炸了` : '你的挑衅上热搜了，粉丝在冲你主页'); if (guard) bump('intim', 5); exposeCheck(); }
+        else if (tm === 1) { bump('expose', 5); bump('intim', 1); }
         if (same) { bump('expose', 12); if (j.hs) addHs(j.hs); p.tongkuan = j.tongkuan || '同款'; D.L.notice.unshift({ id: rid(), time: Date.now(), type: '@我', au: '网友', txt: `你的微博被扒出和${idolName()}${j.tongkuan ? '「' + j.tongkuan + '」' : ''}同款` }); notify('同款', `你的微博被扒出和TA同款${j.tongkuan ? '：' + j.tongkuan : ''}，暴露值 +12`); exposeCheck(); }
         save();
-    }));
+    }), !idolIsUser() && kind !== 'alt');
 }
 async function dmSend(k, txt) {
     const t = dmThreads().find(x => x.k === k) || { name: '对方' };
@@ -1123,6 +1134,7 @@ document.addEventListener('click', async e => {
     if (d.hsmore) { const h = D.L.hs.find(x => x.id === d.hsmore); if (h) await safe(GEN.hsTopic)(h); return; }
     if (d.found !== undefined) { confirmBox('认出小号', `你确定这个号是${charName()}的吗？认出后可以私信这个小号。`, '是TA', () => { D.cfg.altFound = true; bump('intim', 5); save(); render(); toast('你发现了TA的小号'); }); return; }
     if (d.chao) { S.chaoMode = d.chao; render(); return; }
+    if (d.taunt !== undefined) { const v = $('#cmin') ? $('#cmin').value : ''; S.taunt = !S.taunt; drawPage(); if ($('#cmin')) { $('#cmin').value = v; $('#cmin').placeholder = S.taunt ? '嫂子口吻挑衅，比如：他说你们的应援色很土' : '以「' + myNick() + '」评论…'; } toast(S.taunt ? '嫂子模式：评论会以嫂子身份挑衅粉丝' : '已切回普通评论'); return; }
     if (d.sub2) { S.sub.msg = d.sub2; render(); return; }
     if (d.hscat !== undefined) { S.hsCat = d.hscat; render(); return; }
     if (d.sign !== undefined) { const y = new Date(Date.now() - 864e5); const yk = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate(); D.me.signDays = D.me.signed === yk ? (D.me.signDays || 0) + 1 : 1; D.me.signed = today(); D.me.coins += 20 + Math.min(50, D.me.signDays * 5); addExp(5, '签到'); save(); render(); toast(`签到成功，连续 ${D.me.signDays} 天，星币 +${20 + Math.min(50, D.me.signDays * 5)}`); return; }

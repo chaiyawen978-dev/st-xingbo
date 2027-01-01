@@ -1,7 +1,7 @@
 // 星博 · 微博×爱豆（界面在 app.html，用 iframe 打开，样式不受酒馆主题影响）
 (function () {
 'use strict';
-const VER = '1.4.0';
+const VER = '1.5.0';
 const BASE = (() => {
     const t = [...document.querySelectorAll('script[src*="st-xingbo"],link[href*="st-xingbo"]')].map(x => x.src || x.href)[0] || (document.currentScript && document.currentScript.src);
     return t ? t.replace(/[^/]*(\?.*)?$/, '') : '/scripts/extensions/third-party/st-xingbo/';
