@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星博</title>
+<script>try{if(localStorage.getItem('xb-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<style>
+:root{--ac:#f2622e;--ac2:#ff9a3c;--bg:#f3f2f0;--card:#fff;--tx:#1f1d1b;--sub:#8a8580;--ln:#ebe8e4;--chip:#f6f3ef;--gold:#e8a317;--pink:#ff5f8f;--blue:#3d8bfd;--sh:0 1px 2px rgba(0,0,0,.04)}
+[data-theme=dark]{--bg:#121212;--card:#1d1d1d;--tx:#eee;--sub:#8d8d8d;--ln:#2b2b2b;--chip:#262626;--sh:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--tx);background:var(--chip);border:1px solid var(--ln);border-radius:10px;padding:9px 11px;width:100%;outline:none}
+textarea{min-height:90px;resize:vertical}
+#app{position:absolute;inset:0;display:flex;flex-direction:column}
+.hd{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 6px;background:var(--card)}
+.hd h1{flex:1;margin:0;font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none}
+.ib:active{background:var(--chip)}
+.ib svg{width:21px;height:21px}
+.me-av{width:32px;height:32px;border-radius:50%;overflow:hidden;flex:none}
+.subs{display:flex;gap:4px;padding:2px 10px 8px;background:var(--card);border-bottom:1px solid var(--ln)}
+.subs button{flex:1;padding:6px 0;border-radius:18px;color:var(--sub);font-size:14.5px;position:relative}
+.subs button.on{color:var(--tx);font-weight:700}
+.subs button.on:after{content:"";position:absolute;left:50%;bottom:0;width:18px;height:3px;margin-left:-9px;border-radius:2px;background:var(--ac)}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:16px}
+nav{display:flex;background:var(--card);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 0 5px;font-size:11px;color:var(--sub);gap:1px}
+nav button svg{width:23px;height:23px}
+nav button.on{color:var(--ac)}
+.card{background:var(--card);margin:8px 0;padding:12px 14px;box-shadow:var(--sh)}
+.rnd{border-radius:14px;margin:8px 10px}
+.pt{display:flex;gap:10px;align-items:center}
+.av{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;overflow:hidden;position:relative}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.s{width:30px;height:30px;font-size:13px}
+.av.xs{width:24px;height:24px;font-size:11px}
+.nm{font-weight:600;font-size:15px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nm.idol{color:var(--ac)}
+.vb{display:inline-flex;width:15px;height:15px;border-radius:50%;background:var(--gold);color:#fff;font-size:10px;align-items:center;justify-content:center;font-weight:800}
+.vb.b{background:var(--blue)}
+.tag{font-size:11px;padding:0 6px;border-radius:8px;background:var(--chip);color:var(--sub);font-weight:400}
+.tag.ac{background:rgba(242,98,46,.12);color:var(--ac)}
+.tag.pk{background:rgba(255,95,143,.13);color:var(--pink)}
+.meta{font-size:12px;color:var(--sub)}
+.tx{margin:8px 0 4px;white-space:pre-wrap;word-break:break-word}
+.tx .ht{color:var(--blue)}
+.tx .at{color:var(--blue)}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}
+.pics.n1{grid-template-columns:1fr 1fr}
+.pic{aspect-ratio:1;border-radius:6px;background:linear-gradient(135deg,#f9d9c6,#f3c0d6);color:#6b4a3d;font-size:11.5px;padding:7px;overflow:hidden;display:flex;align-items:flex-end;line-height:1.35}
+[data-theme=dark] .pic{background:linear-gradient(135deg,#4a3329,#472c3b);color:#e9cbbf}
+.acts{display:flex;justify-content:space-around;border-top:1px solid var(--ln);margin:8px -14px -6px;padding-top:6px}
+.acts button{display:flex;align-items:center;gap:4px;color:var(--sub);font-size:13px;padding:3px 10px}
+.acts button svg{width:17px;height:17px}
+.acts button.on{color:var(--ac)}
+.cm{display:flex;gap:8px;padding:9px 0;border-bottom:1px solid var(--ln)}
+.cm:last-child{border:0}
+.cm .b{flex:1;min-width:0}
+.cm .b .tx{margin:2px 0 0;font-size:14px}
+.mini-cm{background:var(--chip);border-radius:8px;padding:6px 9px;margin-top:6px;font-size:13.5px}
+.mini-cm div{margin:2px 0}
+.mini-cm b{font-weight:600}
+.empty{text-align:center;color:var(--sub);padding:50px 20px}
+.empty .big{font-size:40px;margin-bottom:6px;opacity:.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 18px;border-radius:20px;background:var(--ac);color:#fff;font-weight:600;font-size:14px}
+.btn.gh{background:var(--chip);color:var(--tx)}
+.btn.sm{padding:5px 12px;font-size:13px}
+.btn:disabled{opacity:.5}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hs-row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--ln);background:var(--card)}
+.hs-row .n{width:22px;text-align:center;font-weight:800;color:var(--sub);font-style:italic}
+.hs-row .n.t{color:var(--ac)}
+.hs-row .t{flex:1;min-width:0}
+.hs-row .h{font-size:12px;color:var(--sub)}
+.bdg{font-size:11px;color:#fff;padding:0 4px;border-radius:4px;font-weight:700}
+.bdg.爆{background:#c6171c}.bdg.沸{background:#f25a2b}.bdg.热{background:#ff9406}.bdg.新{background:#ff3852}.bdg.荐{background:#3d8bfd}
+.bar{height:7px;border-radius:4px;background:var(--chip);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac2),var(--ac));border-radius:4px}
+.bar.pk i{background:linear-gradient(90deg,#ffa3c0,var(--pink))}
+.bar.rd i{background:linear-gradient(90deg,#ff9a8a,#d7263d)}
+.sec-t{font-weight:700;font-size:15px;margin:14px 14px 6px;display:flex;align-items:center;gap:6px}
+.sec-t .r{margin-left:auto;font-weight:400;font-size:13px;color:var(--ac)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px}
+.gi{background:var(--card);border-radius:12px;padding:10px 4px;text-align:center;font-size:12.5px}
+.gi .e{font-size:22px;display:block}
+.chat{padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+.msg{display:flex;gap:8px;max-width:86%}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.bub{background:var(--card);padding:8px 11px;border-radius:14px;white-space:pre-wrap;word-break:break-word;font-size:14.5px}
+.msg.me .bub{background:var(--ac);color:#fff}
+.msg .who{font-size:11.5px;color:var(--sub);margin-bottom:2px}
+.inbar{display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--ln)}
+.inbar input{flex:1;border-radius:20px}
+.live{background:#1b1416;color:#fff;min-height:100%;display:flex;flex-direction:column}
+.live .stage{margin:10px;border-radius:14px;aspect-ratio:16/10;background:radial-gradient(circle at 50% 35%,#6b3a52,#20121a 70%);display:flex;align-items:flex-end;padding:12px;font-size:13px;color:#f4d7e3;position:relative;overflow:hidden}
+.live .stage .lv{position:absolute;top:10px;left:10px;background:#ff2d55;color:#fff;font-size:11px;padding:1px 7px;border-radius:9px;font-weight:700}
+.live .stage .ppl{position:absolute;top:10px;right:10px;font-size:11px;background:rgba(0,0,0,.35);padding:1px 7px;border-radius:9px}
+.live .lines{flex:1;padding:4px 12px;display:flex;flex-direction:column;gap:5px}
+.ln-i{font-size:14px;color:#fff;background:rgba(255,255,255,.06);padding:6px 10px;border-radius:10px}
+.ln-d{font-size:13px;color:#e8d9de}.ln-d b{color:#ffb8cf;font-weight:500;margin-right:4px}
+.ln-g{font-size:13px;color:#ffd36b}
+.ln-s{font-size:12px;color:#9f8e95;text-align:center}
+.ln-d.me b{color:#ffd36b}
+.rank-r{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.rank-r:last-child{border:0}
+.rank-r .n{width:22px;font-weight:800;color:var(--sub);text-align:center}
+.rank-r.me{color:var(--ac);font-weight:700}
+.rank-r .v{margin-left:auto;font-size:13px;color:var(--sub)}
+.kv{display:flex;justify-content:space-around;text-align:center;padding:12px 0 4px}
+.kv b{display:block;font-size:18px}
+.kv span{font-size:12px;color:var(--sub)}
+.row{display:flex;align-items:center;gap:10px;padding:13px 14px;background:var(--card);border-bottom:1px solid var(--ln);width:100%;text-align:left}
+.row .t{flex:1}
+.row .v{color:var(--sub);font-size:13px}
+.row .s{font-size:12px;color:var(--sub);display:block}
+.seg{display:inline-flex;background:var(--chip);border-radius:16px;padding:3px;margin:10px 14px 0}
+.seg button{padding:4px 14px;border-radius:13px;font-size:13.5px;color:var(--sub)}
+.seg button.on{background:var(--card);color:var(--tx);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.page{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:20;animation:pin .22s ease}
+@keyframes pin{from{transform:translateX(30%);opacity:.3}to{transform:none;opacity:1}}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:50;display:flex;align-items:flex-end}
+.sheet{background:var(--card);width:100%;border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;animation:sup .22s ease}
+@keyframes sup{from{transform:translateY(40%)}to{transform:none}}
+.sheet h3{margin:0 0 10px;font-size:16px}
+.fld{margin:10px 0}
+.fld label{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
+.hint{font-size:12px;color:var(--sub);margin:4px 0}
+.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(0,0,0,.78);color:#fff;padding:8px 14px;border-radius:18px;font-size:13.5px;z-index:99;max-width:84%;text-align:center}
+.busy{position:absolute;top:calc(56px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--card);border-radius:16px;padding:5px 12px;font-size:12.5px;box-shadow:0 2px 10px rgba(0,0,0,.12);z-index:30;display:flex;align-items:center;gap:7px}
+.busy i{width:12px;height:12px;border:2px solid var(--ac);border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+.busy button{color:var(--sub);font-size:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fab{position:absolute;right:16px;bottom:calc(70px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;background:var(--ac);color:#fff;box-shadow:0 4px 14px rgba(242,98,46,.4);display:flex;align-items:center;justify-content:center;z-index:10}
+.fab svg{width:24px;height:24px}
+.prof{background:linear-gradient(160deg,#ffb07a,#f2622e 60%,#d94a6a);color:#fff;padding:18px 16px 14px;position:relative}
+.prof .av{width:62px;height:62px;border:2px solid #fff;font-size:24px}
+.prof .nm{font-size:18px}
+.prof .meta{color:rgba(255,255,255,.85)}
+.stat{display:flex;align-items:center;gap:10px;margin:9px 0}
+.stat span{font-size:13px;width:52px;flex:none}
+.stat .bar{flex:1}
+.stat em{font-style:normal;font-size:12px;color:var(--sub);width:54px;text-align:right}
+.thr{padding:12px 14px;background:var(--card);border-bottom:1px solid var(--ln)}
+.thr .tt{font-weight:600}
+.floor{padding:9px 0;border-bottom:1px dashed var(--ln);font-size:14px}
+.floor .fl{font-size:12px;color:var(--sub)}
+.story{white-space:pre-wrap;font-size:15.5px;line-height:1.85}
+.lock{filter:blur(4px);user-select:none}
+.ev{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.ev .d{width:52px;text-align:center;flex:none}
+.ev .d b{display:block;font-size:17px;color:var(--ac)}
+.ev .d span{font-size:11px;color:var(--sub)}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+.it{background:var(--card);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.it .im{aspect-ratio:1.2;border-radius:8px;background:linear-gradient(135deg,#ffe1cc,#ffd0e2);display:flex;align-items:center;justify-content:center;font-size:30px}
+[data-theme=dark] .it .im{background:linear-gradient(135deg,#46332a,#452d3a)}
+.it .p{color:var(--ac);font-weight:700}
+.it .n{font-size:13.5px;font-weight:600}
+.it .ds{font-size:12px;color:var(--sub);flex:1}
+.mini-only{display:none}
+.notice-c{border-left:3px solid var(--ac)}
+.phone-t{font-weight:700;margin:12px 14px 4px;font-size:14px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hd" id="hd"></div>
+  <div class="subs" id="subs"></div>
+  <main id="main"></main>
+  <nav id="nav"></nav>
+</div>
+<script>
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clip = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n) + '…' : s; };
+const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const num = n => { n = +n || 0; return n >= 1e8 ? (n / 1e8).toFixed(1) + '亿' : n >= 1e4 ? (n / 1e4).toFixed(1) + '万' : String(Math.round(n)); };
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+const ago = t => { const s = (Date.now() - t) / 1000; if (s < 60) return '刚刚'; if (s < 3600) return Math.floor(s / 60) + '分钟前'; if (s < 86400) return Math.floor(s / 3600) + '小时前'; const d = new Date(t); return (d.getMonth() + 1) + '-' + d.getDate(); };
+const rnd = (a, b) => Math.floor(a + Math.random() * (b - a + 1));
+
+const ICON = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+    fan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+    msg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+    gen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>',
+    min: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 12h6v6"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    set: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+    like: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 10v10H4V10zM7 10l4-7c1.5 0 2.5 1 2.2 2.6L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>',
+    rt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12V9a3 3 0 0 1 3-3h12m-3-3 3 3-3 3M20 12v3a3 3 0 0 1-3 3H5m3 3-3-3 3-3"/></svg>',
+    cm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+    fav: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+    pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+};
+
+/* ================= 酒馆 ================= */
+const P = window.parent;
+const ctx = () => { try { return P.SillyTavern.getContext() || {}; } catch (e) { return {}; } };
+const curChar = () => { const c = ctx(); return c.characters && c.characterId != null ? c.characters[c.characterId] : null; };
+const curKey = () => { const ch = curChar(); if (ch) return ch.avatar; const c = ctx(); return c.groupId ? 'group-' + c.groupId : 'none'; };
+const charName = () => { const ch = curChar(); return ch ? ch.name : (ctx().name2 || '角色'); };
+const userName = () => ctx().name1 || '我';
+const charImg = () => { const ch = curChar(); return ch && ch.avatar && ch.avatar !== 'none' ? `/thumbnail?type=avatar&file=${encodeURIComponent(ch.avatar)}` : ''; };
+const userImg = () => {
+    try { const im = P.document.querySelector('#user_avatar_block .avatar-container.selected img, .mes[is_user="true"] .avatar img'); if (im && im.getAttribute('src')) return im.getAttribute('src'); } catch (e) { /* */ }
+    return '';
+};
+function cardDesc(ch) {
+    if (!ch) return '';
+    const d = ch.data || {};
+    const book = (d.character_book && Array.isArray(d.character_book.entries)) ? d.character_book.entries.filter(e => e && e.enabled !== false && e.content && (e.constant || e.extensions?.constant)).map(e => e.content.trim()) : [];
+    return [ch.description || d.description || '', (ch.personality || d.personality) ? '性格：' + (ch.personality || d.personality) : '', (ch.scenario || d.scenario) ? '情境：' + (ch.scenario || d.scenario) : '', book.length ? '【世界设定】\n' + book.join('\n') : ''].filter(x => String(x).trim()).join('\n\n');
+}
+function personaDesc() {
+    const c = ctx(); const pu = c.powerUserSettings || {};
+    let d = ''; try { d = pu.persona_description || ''; } catch (e) { /* */ }
+    return d;
+}
+function recentChat(n) {
+    const c = ctx(); const chat = Array.isArray(c.chat) ? c.chat : [];
+    const strip = t => String(t || '').replace(/<(think|thinking|reasoning|cot|状态栏|status)[^>]*>[\s\S]*?<\/\1>/gi, '').replace(/<[^>]+>/g, '').replace(/\n{3,}/g, '\n\n').trim();
+    return chat.filter(m => m && !m.is_system && m.mes).slice(-n).map(m => `${m.is_user ? (m.name || userName()) : (m.name || charName())}：${clip(strip(m.mes), 600)}`).join('\n');
+}
+const sub = t => String(t || '').replace(/\{\{char\}\}/gi, charName()).replace(/\{\{user\}\}/gi, userName());
+function toChat(text) {
+    try {
+        const ta = P.document.querySelector('#send_textarea'); if (!ta) throw 0;
+        ta.value = (ta.value ? ta.value + '\n' : '') + text;
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+        toast('已放进输入框，回到聊天就能发');
+    } catch (e) { toast('没找到酒馆输入框'); }
+}
+
+/* ================= 设置（全局） ================= */
+const SET = {
+    def: { mode: 'st', url: '', key: '', model: '', models: [], temp: 0.9, maxTok: 6000, ctxN: 14, theme: 'light' },
+    get() { let s = {}; try { s = JSON.parse(localStorage.getItem('xb-set') || '{}'); } catch (e) { /* */ } return Object.assign({}, this.def, s); },
+    set(p) { const s = Object.assign(this.get(), p); localStorage.setItem('xb-set', JSON.stringify(s)); return s; },
+};
+const apiBase = u => { u = String(u || '').trim().replace(/\/+$/, ''); u = u.replace(/\/chat\/completions$/, '').replace(/\/models$/, ''); if (!/\/v\d+[a-z]*$/.test(u) && !/\/api\/v\d/.test(u) && !/openai$/.test(u)) u += '/v1'; return u; };
+
+/* ================= 数据（按角色存） ================= */
+const store = (() => { try { return P.localforage && P.localforage.createInstance ? P.localforage.createInstance({ name: 'xingbo' }) : null; } catch (e) { return null; } })();
+const MAXL = 80;
+function blank() {
+    return {
+        cfg: { idolWho: 'char', charRole: '秘密恋人', roleNote: '', idolName: '', fanName: '', myNick: '', group: [], altNick: '', altFound: false },
+        me: { exp: 0, intim: 20, expose: 0, coins: 500, signed: '', signDays: 0, inv: [], fav: [] },
+        L: { follow: [], hot: [], alt: [], hs: [], chao: [], cp: [], gossip: [], live: [], show: [], sched: [], stories: [], shop: [], notice: [], charts: [] },
+        hyh: null, dm: {}, group: [], phone: null, tip: '',
+    };
+}
+let D = blank(), KEY = '';
+async function load() {
+    const k = curKey(); KEY = k; let d = null;
+    try { d = store ? await store.getItem('d-' + k) : JSON.parse(localStorage.getItem('xb-d-' + k) || 'null'); } catch (e) { d = null; }
+    const b = blank();
+    D = d ? Object.assign(b, d, { cfg: Object.assign(b.cfg, d.cfg || {}), me: Object.assign(b.me, d.me || {}), L: Object.assign(b.L, d.L || {}) }) : b;
+}
+let saveT = 0;
+function save() {
+    clearTimeout(saveT);
+    saveT = setTimeout(async () => {
+        for (const k in D.L) if (Array.isArray(D.L[k]) && D.L[k].length > MAXL) D.L[k] = D.L[k].slice(0, MAXL);
+        try { if (store) await store.setItem('d-' + KEY, JSON.parse(JSON.stringify(D))); else localStorage.setItem('xb-d-' + KEY, JSON.stringify(D)); } catch (e) { toast('保存失败：' + (e.message || e)); }
+    }, 300);
+}
+
+/* ================= 身份 ================= */
+const idolIsUser = () => D.cfg.idolWho === 'user';
+const idolName = () => D.cfg.idolName || (idolIsUser() ? userName() : charName());
+const idolReal = () => idolIsUser() ? userName() : charName();
+const myNick = () => idolIsUser() ? idolName() : (D.cfg.myNick || userName());
+const fanName = () => D.cfg.fanName || '';
+const lv = () => Math.min(30, Math.floor(Math.sqrt((D.me.exp || 0) / 8)) + 1);
+const lvNext = () => { const l = lv(); return 8 * l * l; };
+const lvPrev = () => { const l = lv() - 1; return 8 * l * l; };
+function addExp(n, why) {
+    const l0 = lv(); D.me.exp = (D.me.exp || 0) + n;
+    if (lv() > l0) toast(`粉丝等级升到 Lv.${lv()}${why ? '（' + why + '）' : ''}`);
+}
+function bump(k, n) { D.me[k] = Math.max(0, Math.min(100, (D.me[k] || 0) + n)); }
+function exposeCheck() {
+    if (idolIsUser() || D.cfg.charRole === 'none') return;
+    if (D.me.expose >= 100 && !D.me.exposedAsked) {
+        D.me.exposedAsked = 1; save();
+        setTimeout(() => confirmBox('暴露值满了', '狗仔好像拍到你们了……要触发「恋爱曝光」吗？', '曝光', () => runEvent('expose')), 400);
+    }
+}
+
+function relationText() {
+    const c = D.cfg;
+    const grp = c.group.filter(g => g.name).map(g => `${g.name}${g.desc ? '（' + g.desc + '）' : ''}`).join('、');
+    const lines = [];
+    if (!idolIsUser()) {
+        lines.push(`【设定】${charName()}是当红爱豆，艺名/微博名「${idolName()}」${fanName() ? '，粉丝叫「' + fanName() + '」' : ''}。`);
+        lines.push(`${userName()}是${charName()}秘密交往的恋人，关系没有公开，粉丝口中的「嫂子」。${userName()}自己也有个普通微博号「${myNick()}」，混在粉丝里。${c.roleNote ? '补充：' + c.roleNote : ''}`);
+        if (c.altNick) lines.push(`${charName()}有一个没人知道的私密小号「${c.altNick}」${c.altFound ? `（${userName()}已经发现了这是TA的小号）` : `（${userName()}还不知道这个号是TA）`}。`);
+    } else {
+        const role = c.charRole === '自定义' ? (c.roleNote || '身边的人') : c.charRole;
+        lines.push(`【设定】${userName()}是当红爱豆，艺名/微博名「${idolName()}」${fanName() ? '，粉丝叫「' + fanName() + '」' : ''}。`);
+        lines.push(`${charName()}的身份：${role}。${c.roleNote && c.charRole !== '自定义' ? '补充：' + c.roleNote : ''}${role.includes('恋人') ? '关系没有公开。' : ''}`);
+        if (c.altNick) lines.push(`${userName()}有个私密小号「${c.altNick}」，只发真心话。`);
+    }
+    if (grp) lines.push(`团体/同公司成员：${grp}。每人有自己的微博号和粉丝。`);
+    lines.push(`【当前状态】${idolIsUser() ? '' : `${userName()}的粉丝等级 Lv.${lv()}，`}亲密度 ${D.me.intim}/100${idolIsUser() ? '' : `，嫂子身份暴露值 ${D.me.expose}/100（越高越多人起疑）`}。`);
+    return lines.join('\n');
+}
+function contextBlock() {
+    const s = SET.get();
+    const ch = curChar();
+    const parts = [];
+    parts.push(`【角色：${charName()}】\n${clip(sub(cardDesc(ch)), 3500) || '（无设定）'}`);
+    const pd = personaDesc(); if (pd) parts.push(`【用户：${userName()}】\n${clip(sub(pd), 1000)}`);
+    parts.push(relationText());
+    const rc = recentChat(+s.ctxN || 14); if (rc) parts.push(`【正文最近剧情（微博内容要跟这些联动，公开的事会被网友讨论，私下的事不会被外人知道，除非被拍到）】\n${rc}`);
+    return parts.join('\n\n');
+}
+
+/* ================= 生成 ================= */
+const S = { tab: 'home', sub: { home: 'follow', fan: 'chao', star: 'live', msg: 'dm' }, busy: 0, busyText: '', done: 0, stack: [], chaoMode: 'solo', ctrl: null };
+function cleanOut(t) {
+    let x = String(t || '');
+    x = x.replace(/<(think|thinking|reasoning|cot)[^>]*>[\s\S]*?<\/\1>/gi, '').replace(/^[\s\S]*?<\/(think|thinking)>/i, '');
+    return x.trim();
+}
+function parseJSON(t) {
+    let x = cleanOut(t).replace(/```(?:json)?/gi, '');
+    const a = x.indexOf('{'), b = x.lastIndexOf('}');
+    if (a < 0 || b < a) throw new Error('模型没按格式返回，再点一次生成试试');
+    let j = x.slice(a, b + 1);
+    const tries = [j, j.replace(/,\s*([}\]])/g, '$1'), j.replace(/[“”]/g, '"').replace(/,\s*([}\]])/g, '$1'), j.replace(/,\s*([}\]])/g, '$1').replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g, '$1"$2":')];
+    for (const s of tries) { try { return JSON.parse(s); } catch (e) { /* */ } }
+    throw new Error('返回的内容解析失败，再点一次生成试试');
+}
+async function callCustom(prompt) {
+    const s = SET.get();
+    if (!s.url || !s.model) throw new Error('先在设置里填接口网址并选模型');
+    const ctrl = new AbortController(); S.ctrl = ctrl;
+    const r = await fetch(apiBase(s.url) + '/chat/completions', {
+        method: 'POST', signal: ctrl.signal,
+        headers: { 'Content-Type': 'application/json', ...(s.key ? { Authorization: 'Bearer ' + s.key } : {}) },
+        body: JSON.stringify({ model: s.model, temperature: +s.temp, max_tokens: +s.maxTok || 6000, stream: false, messages: [{ role: 'system', content: '你是一个微博/饭圈内容模拟器，按要求输出 JSON。' }, { role: 'user', content: prompt }] }),
+    });
+    if (!r.ok) { let m = ''; try { const j = await r.json(); m = j.error?.message || j.message || ''; } catch (e) { /* */ } throw new Error(`接口返回 ${r.status}${m ? '：' + clip(m, 80) : ''}`); }
+    const j = await r.json();
+    return (j.choices && j.choices[0] && ((j.choices[0].message && j.choices[0].message.content) || j.choices[0].text)) || '';
+}
+async function callST(prompt) {
+    const c = ctx(); if (typeof c.generateQuietPrompt !== 'function') throw new Error('当前酒馆版本不支持后台生成，去设置里改用自定义接口');
+    let stopped = false;
+    S.ctrl = { abort: () => { stopped = true; try { c.stopGeneration && c.stopGeneration(); } catch (e) { /* */ } } };
+    const fn = typeof P.__xbMock === 'function' ? P.__xbMock : c.generateQuietPrompt;
+    const out = await fn({ quietPrompt: prompt, responseLength: +SET.get().maxTok || 6000, removeReasoning: true });
+    if (stopped) throw new Error('已停止');
+    return out;
+}
+async function ai(task, label) {
+    const prompt = `[暂停角色扮演。这是一个后台任务，不是剧情回复：不要续写聊天，不要输出状态栏或思考过程，只输出一个 JSON 对象，不要加任何说明或代码块标记。]\n\n${contextBlock()}\n\n【任务】\n${task}\n\n要求：内容像真实微博/饭圈，口语、网络用语、emoji 适量；昵称要像真实网友；数字（点赞、转发、热度）要合理。全部用简体中文。只输出 JSON。`;
+    S.busy++; S.busyText = label || '生成中'; drawBusy();
+    try {
+        const raw = SET.get().mode === 'custom' ? await callCustom(prompt) : await callST(prompt);
+        const j = parseJSON(raw);
+        S.done++;
+        return j;
+    } finally { S.busy = Math.max(0, S.busy - 1); drawBusy(); }
+}
+const POST_SHAPE = `{"au":"昵称","type":"idol|member|company|studio|zhan|hyh|fan|anti|mkt|cp|passer|media","v":true,"txt":"正文，可带 #话题#","pics":["配图内容描述"],"like":1234,"rt":56,"cm":[{"au":"昵称","txt":"评论","idol":false}]}`;
+function mkPost(p, extra) {
+    const isIdol = p.type === 'idol' || p.au === idolName();
+    return Object.assign({ id: rid(), au: String(p.au || '网友'), type: isIdol ? 'idol' : String(p.type || 'fan'), v: !!p.v || isIdol, txt: String(p.txt || ''), pics: Array.isArray(p.pics) ? p.pics.slice(0, 9).map(String) : [], like: +p.like || rnd(3, 900), rt: +p.rt || rnd(0, 200), cm: Array.isArray(p.cm) ? p.cm.map(c => ({ au: String(c.au || '网友'), txt: String(c.txt || ''), idol: !!c.idol || c.au === idolName(), reply: c.reply || '' })) : [], time: Date.now() - rnd(1, 50) * 60000 }, extra || {});
+}
+function recentTitles(list, n = 6) { return (list || []).slice(0, n).map(p => clip(p.txt || p.title || p.t || p.name, 40)).filter(Boolean).join(' / '); }
+function safe(fn) { return async (...a) => { try { await fn(...a); } catch (e) { if (!/已停止|abort/i.test(e.message || '')) toast(e.message || String(e), 4500); } finally { render(); } }; }
+
+const GEN = {
+    follow: async () => {
+        const j = await ai(`生成「关注」页的 6 条最新微博。作者：爱豆本人「${idolName()}」1-2 条（日常、营业、自拍、工作照，符合人设${idolIsUser() ? '' : '，可以藏一点只有恋人看得懂的暗号，粉丝看不出来'}）；其余是团体成员、公司/工作室官博、站姐、后援会官博等。内容反映正文里公开可见的事。每条 3-6 条评论（粉丝、路人，偶尔爱豆本人回复）。最近已有：${recentTitles(D.L.follow) || '无'}，不要重复。\n输出：{"posts":[${POST_SHAPE}]}`, '刷新关注');
+        D.L.follow = (j.posts || []).map(p => mkPost(p)).concat(D.L.follow); addExp(1); save();
+    },
+    hot: async () => {
+        const j = await ai(`生成「热门」页 6 条关于爱豆「${idolName()}」的讨论微博：路人、营销号、娱乐博主、黑粉、CP 粉、对家粉、唯粉混在一起，有夸有骂有吃瓜，也可以有「塌房」「踩一捧一」的撕逼。每条 3-6 条评论（会互怼、控评）。最近已有：${recentTitles(D.L.hot) || '无'}。\n输出：{"posts":[${POST_SHAPE}]}`, '刷新热门');
+        D.L.hot = (j.posts || []).map(p => mkPost(p)).concat(D.L.hot); save();
+    },
+    hs: async () => {
+        const j = await ai(`生成当前微博热搜榜 16 条：其中 5-7 条和爱豆「${idolName()}」或正文剧情相关（可能撞车对家热搜），其余是社会、娱乐、生活类的热搜。heat 为热度数字（几万到几百万），tag 从 爆/沸/热/新/荐/空 选。\n输出：{"list":[{"t":"热搜词","heat":1234567,"tag":"热","rel":true}]}`, '刷新热搜');
+        D.L.hs = (j.list || []).map(h => ({ id: rid(), t: String(h.t || ''), heat: +h.heat || rnd(1e4, 2e6), tag: h.tag && h.tag !== '空' ? String(h.tag) : '', rel: !!h.rel, posts: [] })); save();
+    },
+    hsTopic: async h => {
+        const j = await ai(`热搜「${h.t}」点进去的讨论页：生成 6 条相关微博（带话题 #${h.t}#），媒体、营销号、网友、粉丝各种视角。每条 3-5 条评论。\n输出：{"intro":"导语一句话","posts":[${POST_SHAPE}]}`, '加载话题');
+        h.intro = j.intro || ''; h.posts = (j.posts || []).map(p => mkPost(p)).concat(h.posts || []); save();
+    },
+    alt: async () => {
+        const who = idolReal();
+        const j = await ai(`${who}的私密小号${D.cfg.altNick ? '「' + D.cfg.altNick + '」' : '（没人知道是TA，请起一个不像明星的普通昵称）'}发 3 条新微博：真心话、情绪、碎碎念，和正文剧情有关${idolIsUser() ? '' : `，可能隐晦提到恋人${userName()}`}，语气和大号完全不一样，基本没人评论（0-2 条路人评论）。\n输出：{"altNick":"小号昵称","posts":[${POST_SHAPE}]}`, '看小号');
+        if (!D.cfg.altNick && j.altNick) D.cfg.altNick = String(j.altNick);
+        D.L.alt = (j.posts || []).map(p => mkPost(Object.assign({}, p, { au: D.cfg.altNick || p.au, type: 'alt', v: false }))).concat(D.L.alt); save();
+    },
+    chao: async () => {
+        const cp = S.chaoMode === 'cp';
+        const cpName = idolIsUser() ? `${userName()}×${charName()}` : `${charName()}×${userName()}`;
+        const j = await ai(cp ? `「${cpName}」CP 超话（粉丝叫法可以起 CP 名）里 6 条新帖：磕糖、扣细节、截图分析同框、写同人段子、猜暗号，也有唯粉来骂的。每条 2-5 条评论。\n输出：{"cpName":"CP名","posts":[${POST_SHAPE}]}` : `爱豆「${idolName()}」的超话里 6 条新帖：打卡、安利、repo、站姐返图、控评任务、吐槽公司，超话等级高的老粉和新粉都有。每条 2-5 条评论。\n输出：{"posts":[${POST_SHAPE}]}`, cp ? '刷新CP超话' : '刷新超话');
+        if (cp && j.cpName) D.cpName = String(j.cpName);
+        const key = cp ? 'cp' : 'chao';
+        D.L[key] = (j.posts || []).map(p => mkPost(p)).concat(D.L[key]); save();
+    },
+    hyh: async () => {
+        const j = await ai(`爱豆「${idolName()}」官方粉丝后援会的页面：后援会名、简介、3 条最新公告（应援安排、控评/打投任务、活动须知）、3 个进行中的应援项目（生日应援、地铁大屏、演唱会灯牌、公益等，goal 为目标金额元，raised 为已筹）、集资榜前 8 名。\n输出：{"name":"","intro":"","notice":[{"t":"标题","txt":"内容"}],"projects":[{"name":"","goal":50000,"raised":32000,"desc":"","end":"截止日期"}],"rank":[{"au":"昵称","amt":5200}]}`, '刷新后援会');
+        const old = D.hyh || {};
+        D.hyh = { name: j.name || old.name || `${idolName()}后援会`, intro: j.intro || '', notice: j.notice || [], projects: (j.projects || []).map(p => ({ id: rid(), name: p.name, goal: +p.goal || 50000, raised: +p.raised || 0, desc: p.desc || '', end: p.end || '', mine: 0 })), rank: (j.rank || []).map(r => ({ au: r.au, amt: +r.amt || 0 })), myTotal: old.myTotal || 0 };
+        save();
+    },
+    charts: async () => {
+        const j = await ai(`生成 4 个和爱豆「${idolName()}」有关的实时榜单（比如 超话榜、音乐新歌榜、代言带货榜、影视/综艺热度榜、明星势力榜），每个 8 名，爱豆本人在其中（me:true），排名要结合正文近况，对家也可能在榜上。再给一句粉丝打榜口号。\n输出：{"tip":"口号","charts":[{"name":"榜单名","list":[{"name":"名字或作品","val":"数值文本","me":false}]}]}`, '刷新榜单');
+        D.L.charts = j.charts || []; D.tip = j.tip || ''; save();
+    },
+    gossip: async () => {
+        const j = await ai(`豆瓣小组/小红书/匿名论坛上关于爱豆「${idolName()}」的 4 个八卦帖：扒皮、爬墙黑历史、恋情猜测（猜嫂子是谁）、对家撕、路人偶遇分享。每帖楼主内容 80-200 字，6-10 条回复楼层，有人信有人骂。\n输出：{"threads":[{"board":"豆瓣·某小组","title":"","txt":"","floors":[{"au":"匿名或网名","txt":""}]}]}`, '刷新八卦');
+        D.L.gossip = (j.threads || []).map(t => Object.assign({ id: rid(), time: Date.now() }, t)).concat(D.L.gossip); save();
+    },
+    live: async () => {
+        const j = await ai(`爱豆「${idolName()}」开了一场微博直播：给直播标题、在线人数，和直播开头 25 行内容：w=idol 是爱豆说话或动作（口语，符合人设和正文近况），w=dm 是弹幕，w=gift 是礼物，w=sys 是系统提示。${idolIsUser() ? `这是${userName()}自己在直播，idol 行尽量少，留给用户自己说。` : `${userName()}可能也在看。`}\n输出：{"title":"","ppl":123456,"lines":[{"w":"idol","au":"","txt":""}]}`, '开直播');
+        D.L.live.unshift({ id: rid(), time: Date.now(), title: j.title || '直播', ppl: +j.ppl || rnd(5e4, 9e5), lines: j.lines || [] }); save();
+    },
+    liveMore: async (L, mine) => {
+        const j = await ai(`接着这场直播「${L.title}」。前面最后几行：\n${L.lines.slice(-14).map(x => `${x.w}|${x.au || ''}：${x.txt}`).join('\n')}\n${mine ? (idolIsUser() ? `爱豆（${userName()}）刚刚说：「${mine}」，弹幕会疯狂回应。` : `「${myNick()}」刚发了${mine.startsWith('[礼物]') ? '礼物' : '弹幕'}：「${mine}」。${Math.random() < 0.15 + lv() * 0.02 ? '这次爱豆注意到了并念出来/回应了（可能暗中偏心）。' : '爱豆没看到。'}`) : ''}\n再写 15 行。\n输出：{"lines":[{"w":"idol|dm|gift|sys","au":"","txt":""}]}`, '直播中');
+        L.lines = L.lines.concat(j.lines || []); save();
+    },
+    show: async () => {
+        const j = await ai(`爱豆「${idolName()}」最近播出的 2 个节目（综艺、电视剧、采访、打歌舞台任选），每个写：节目名、类型、期数、一段 200-300 字名场面描述（结合人设和正文近况），15 条实时弹幕，以及同框嘉宾可能传的绯闻一句。\n输出：{"eps":[{"name":"","type":"综艺","ep":"第3期","scene":"","dm":[""],"rumor":""}]}`, '刷新播出');
+        D.L.show = (j.eps || []).map(e => Object.assign({ id: rid(), time: Date.now() }, e)).concat(D.L.show); save();
+    },
+    sched: async () => {
+        const j = await ai(`爱豆「${idolName()}」接下来两周的行程 8 条（航班、录制、拍摄、活动、演唱会、颁奖典礼、直播等），结合正文近况，日期用 MM-DD，之后的日期。\n输出：{"events":[{"date":"01-05","time":"14:00","title":"","type":"活动","place":""}]}`, '刷新行程');
+        D.L.sched = j.events || []; save();
+    },
+    encounter: async () => {
+        const j = await ai(idolIsUser() ? `触发「被偶遇」事件：爱豆${userName()}在机场/后台/街头被粉丝或私生认出，${charName()}可能也在场。写一段 350-500 字场景（第二人称「你」指${userName()}），再给 3 条网友发的偶遇微博（可能拍到同框）。\n输出：{"title":"","txt":"","posts":[${POST_SHAPE}]}` : `触发「偶遇」事件：${userName()}在机场/后台/活动现场/街头意外遇到爱豆${charName()}（或被拍到同框）。写一段 350-500 字场景（第二人称「你」指${userName()}），再给 3 条路人/站姐发的偶遇微博（可能拍到模糊同框，粉丝开始猜）。\n输出：{"title":"","txt":"","posts":[${POST_SHAPE}]}`, '偶遇中');
+        D.L.stories.unshift({ id: rid(), time: Date.now(), kind: '偶遇', title: j.title || '偶遇', txt: j.txt || '' });
+        D.L.hot = (j.posts || []).map(p => mkPost(p)).concat(D.L.hot);
+        if (!idolIsUser()) bump('expose', 8);
+        bump('intim', 3); save(); return D.L.stories[0];
+    },
+    award: async () => {
+        const j = await ai(`爱豆「${idolName()}」出席一场颁奖典礼/年度盛典：写典礼名、红毯造型、获得的奖项、一段 400-600 字现场描写（含获奖感言，感言里可能点名感谢「最重要的人」，暗指${idolIsUser() ? charName() : userName()}），再给 3 条热搜和 4 条微博（媒体通稿、粉丝、对家粉酸、CP 粉磕）。\n输出：{"title":"","award":"","txt":"","hs":[{"t":"","heat":1234567,"tag":"爆"}],"posts":[${POST_SHAPE}]}`, '颁奖典礼');
+        D.L.stories.unshift({ id: rid(), time: Date.now(), kind: '颁奖', title: (j.title || '颁奖典礼') + (j.award ? ' · ' + j.award : ''), txt: j.txt || '' });
+        addHs(j.hs); D.L.hot = (j.posts || []).map(p => mkPost(p)).concat(D.L.hot); save(); return D.L.stories[0];
+    },
+    shop: async () => {
+        const j = await ai(`爱豆「${idolName()}」的周边商城：8 件商品（新专辑、签名版、随机小卡、应援棒、写真集、代言产品、联名款、演唱会门票），price 为价格元，type 从 专辑/小卡/周边/代言/门票 选，desc 一句卖点。\n输出：{"items":[{"name":"","price":88,"type":"专辑","desc":""}]}`, '刷新商城');
+        D.L.shop = (j.items || []).map(x => Object.assign({ id: rid() }, x)); save();
+    },
+    group: async mine => {
+        const j = await ai(`粉丝群聊（群名自拟，${idolName()}的粉丝群，${myNick()}也在群里）。之前消息：\n${D.group.slice(-14).map(m => `${m.au}：${m.txt}`).join('\n') || '（无）'}\n${mine ? `「${myNick()}」刚说：「${mine}」，群友会接话。` : ''}\n继续写 10 条群聊：分享饭拍、安排控评打投、吐槽、发疯、讨论最新热搜，群主/管理员偶尔发话。\n输出：{"name":"群名","msgs":[{"au":"昵称","txt":""}]}`, '群聊');
+        if (j.name) D.groupName = String(j.name);
+        D.group = D.group.concat((j.msgs || []).map(m => ({ au: String(m.au || '群友'), txt: String(m.txt || ''), time: Date.now() }))).slice(-200); save();
+    },
+    notice: async () => {
+        const j = await ai(`${myNick()}的微博消息通知 6 条：公司/工作室公告（澄清声明、律师函、新专辑预售、活动通知）、@我、评论回复、爱豆翻牌（概率和粉丝等级有关，当前 Lv.${lv()}）、系统通知。\n输出：{"items":[{"type":"公告|@我|评论|翻牌|系统","au":"发送者","txt":""}]}`, '刷新通知');
+        D.L.notice = (j.items || []).map(x => Object.assign({ id: rid(), time: Date.now() }, x)).concat(D.L.notice);
+        if ((j.items || []).some(x => x.type === '翻牌')) { bump('intim', 2); addExp(5, '被翻牌'); }
+        save();
+    },
+    phone: async () => {
+        const who = idolReal();
+        const j = await ai(`偷看${who}（爱豆）的手机：3 段聊天记录（经纪人、队友/朋友${idolIsUser() ? '、' + charName() : '、' + userName() + '（备注名要有特色）'}，每段 4-8 句）、6 张相册照片描述、3 条备忘录、6 条搜索记录、最近听的歌 3 首。全部符合人设并和正文近况有关，有些会泄露真实想法。\n输出：{"chats":[{"with":"备注名","msgs":[{"me":true,"txt":""}]}],"album":[""],"memo":[{"t":"","txt":""}],"search":[""],"music":[""]}`, '解锁手机');
+        D.phone = Object.assign({ time: Date.now() }, j); save();
+    },
+};
+function addHs(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    const add = list.map(h => ({ id: rid(), t: String(h.t || ''), heat: +h.heat || rnd(5e5, 3e6), tag: h.tag && h.tag !== '空' ? String(h.tag) : '爆', rel: true, posts: [] }));
+    D.L.hs = add.concat(D.L.hs.filter(x => !add.some(a => a.t === x.t))).slice(0, 30);
+}
+const EVENTS = {
+    scandal: { n: '爬墙黑历史', d: '被扒出旧事，粉丝控评', p: () => `突发事件：爱豆「${idolName()}」被扒出「黑历史」（旧照片、旧言论、前任传闻或早年争议，结合人设，不要太离谱），营销号带节奏，粉丝控评反黑，黑粉狂欢，路人吃瓜，有人爬墙脱粉。` },
+    rival: { n: '对家撕', d: '塑模、踩一捧一、热搜撞车', p: () => `突发事件：爱豆「${idolName()}」和对家（自拟一位同期艺人）热搜撞车，两家粉丝互撕、踩一捧一、拉踩、塑模，营销号两头拱火。` },
+    collapse: { n: '塌房危机', d: '公司声明、律师函', p: () => `突发事件：爱豆「${idolName()}」陷入「塌房」风波（传闻、造谣或误会），公司/工作室发澄清声明和律师函，粉丝分成相信派和脱粉派。` },
+    expose: { n: '恋爱曝光', d: '被狗仔拍到，全网爆炸', p: () => idolIsUser() ? `重大事件：狗仔曝光爱豆${userName()}的恋情（照片里对象是${charName()}，脸模糊但有细节），全网爆炸，热搜爆，公司回应，粉丝崩溃/祝福/扒人。` : `重大事件：狗仔曝光爱豆${charName()}的恋情（照片里是TA和一个女生/男生，也就是${userName()}，脸模糊但被扒出细节），全网爆炸，热搜爆，粉丝扒「嫂子」是谁，公司回应，CP 粉狂欢，唯粉崩溃。` },
+    annual: { n: '年度盘点', d: '年终数据、获奖、回顾', p: () => `年度盘点：爱豆「${idolName()}」的年度回顾——全年作品、数据、奖项、名场面、粉丝年度关键词，官方和粉丝都发长博。` },
+    comeback: { n: '回归/新专辑', d: '预告、打投、冲榜', p: () => `大事件：爱豆「${idolName()}」官宣回归/新专辑/新剧，发预告，粉丝冲销量打投，榜单数据和对家对比。` },
+};
+async function runEvent(k) {
+    const ev = EVENTS[k]; if (!ev) return;
+    const f = safe(async () => {
+        const j = await ai(`${ev.p()}\n生成这次事件的内容：4 条相关热搜，6 条微博（每条 3-6 条评论，互撕控评），2 条消息通知（比如公司声明原文、律师函、@我），一句话总结。\n输出：{"summary":"","hs":[{"t":"","heat":1234567,"tag":"爆"}],"posts":[${POST_SHAPE}],"notice":[{"type":"公告","au":"","txt":""}]}`, ev.n);
+        addHs(j.hs);
+        D.L.hot = (j.posts || []).map(p => mkPost(p)).concat(D.L.hot);
+        D.L.notice = (j.notice || []).map(x => Object.assign({ id: rid(), time: Date.now() }, x)).concat(D.L.notice);
+        D.L.stories.unshift({ id: rid(), time: Date.now(), kind: ev.n, title: ev.n, txt: j.summary || '' });
+        if (k === 'expose') { D.me.expose = 100; D.me.exposed = true; }
+        save();
+        toast(`${ev.n}：${clip(j.summary || '事件已发生，去热搜看看', 40)}`, 4000);
+        S.tab = 'home'; S.sub.home = 'hs';
+    });
+    await f();
+}
+
+/* ================= 渲染 ================= */
+const TABS = [
+    { k: 'home', n: '首页', i: 'home', subs: [['follow', '关注'], ['hot', '热门'], ['hs', '热搜'], ['alt', '小号']] },
+    { k: 'fan', n: '饭圈', i: 'fan', subs: [['chao', '超话'], ['hyh', '后援会'], ['charts', '打榜'], ['gossip', '八卦']] },
+    { k: 'star', n: '追星', i: 'star', subs: [['live', '直播'], ['show', '播出'], ['sched', '行程'], ['shop', '商城']] },
+    { k: 'msg', n: '消息', i: 'msg', subs: [['dm', '私信'], ['group', '群聊'], ['notice', '通知'], ['phone', '手机']] },
+];
+function colorOf(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return `hsl(${h % 360} 55% 62%)`; }
+function avatar(name, cls = '', kind) {
+    let img = '';
+    if (kind === 'idol' || name === idolName()) img = idolIsUser() ? userImg() : charImg();
+    else if (kind === 'me' || name === myNick()) img = idolIsUser() ? userImg() : userImg();
+    else if (kind === 'char' || name === charName()) img = charImg();
+    const memb = D.cfg.group.find(g => g.name === name && g.img);
+    if (memb) img = memb.img;
+    if (kind === 'alt') img = '';
+    const t = String(name || '?').replace(/^[@#\s]+/, '').slice(0, 1);
+    return `<div class="av ${cls}" style="background:${colorOf(name)}">${img ? `<img src="${esc(img)}" onerror="this.remove()">` : ''}${img ? '' : esc(t)}</div>`;
+}
+function vBadge(p) { if (p.type === 'idol' || p.type === 'member') return '<span class="vb">V</span>'; if (p.v || ['company', 'studio', 'media', 'mkt', 'hyh'].includes(p.type)) return '<span class="vb b">V</span>'; return ''; }
+const TYPE_TAG = { zhan: '站姐', hyh: '后援会', company: '官方', studio: '工作室', mkt: '营销号', anti: '', cp: 'CP粉', media: '媒体', member: '成员', alt: '' };
+function rich(t) { return esc(t).replace(/#([^#\n]{1,30})#/g, '<span class="ht">#$1#</span>').replace(/@([\w\u4e00-\u9fa5·_-]{1,20})/g, '<span class="at">@$1</span>'); }
+function postHTML(p, opt = {}) {
+    const top = p.cm.slice(0, 2);
+    const pics = p.pics.length ? `<div class="pics ${p.pics.length === 1 ? 'n1' : ''}">${p.pics.map(x => `<div class="pic">${esc(clip(x, 40))}</div>`).join('')}</div>` : '';
+    const faved = D.me.fav.some(f => f.id === p.id);
+    return `<div class="card" data-post="${p.id}">
+<div class="pt">${avatar(p.au, '', p.type === 'alt' ? 'alt' : undefined)}<div style="flex:1;min-width:0"><div class="nm ${p.type === 'idol' ? 'idol' : ''}">${esc(p.au)}${vBadge(p)}${TYPE_TAG[p.type] ? `<span class="tag">${TYPE_TAG[p.type]}</span>` : ''}${p.mine ? '<span class="tag ac">我</span>' : ''}</div><div class="meta">${ago(p.time)}${p.type === 'alt' && !D.cfg.altFound && !idolIsUser() ? ' · 一个普通账号' : ''}</div></div><button class="ib" data-more="${p.id}">${ICON.more}</button></div>
+<div class="tx">${rich(p.txt)}</div>${pics}
+${!opt.full && top.length ? `<div class="mini-cm">${top.map(c => `<div><b${c.idol ? ' style="color:var(--ac)"' : ''}>${esc(c.au)}</b>：${rich(clip(c.txt, 60))}</div>`).join('')}${p.cm.length > 2 ? `<div class="meta">共 ${p.cm.length} 条评论 ›</div>` : ''}</div>` : ''}
+<div class="acts"><button data-rt="${p.id}" class="${p.rted ? 'on' : ''}">${ICON.rt}${num(p.rt)}</button><button data-open="${p.id}">${ICON.cm}${num(p.cm.length)}</button><button data-like="${p.id}" class="${p.liked ? 'on' : ''}">${ICON.like}${num(p.like)}</button><button data-fav="${p.id}" class="${faved ? 'on' : ''}">${ICON.fav}</button></div></div>`;
+}
+function allPosts() {
+    const out = [];
+    for (const k of ['follow', 'hot', 'alt', 'chao', 'cp']) out.push(...D.L[k]);
+    for (const h of D.L.hs) out.push(...(h.posts || []));
+    return out;
+}
+const findPost = id => allPosts().find(p => p.id === id) || (D.me.fav.find(f => f.id === id) || {}).p;
+function emptyHTML(icon, text, btn, act) { return `<div class="empty"><div class="big">${icon}</div><div>${text}</div>${btn ? `<div class="btns" style="justify-content:center"><button class="btn" data-gen="${act}">${btn}</button></div>` : ''}</div>`; }
+
+function drawHead() {
+    const t = TABS.find(x => x.k === S.tab);
+    $('#hd').innerHTML = `<button class="me-av" data-me>${avatar(myNick(), 's', 'me')}</button><h1>${esc(idolName())}${S.tab === 'home' ? '' : ' · ' + t.n}</h1><button class="ib" data-regen title="生成/刷新当前页">${ICON.gen}</button><button class="ib" data-min title="小窗">${ICON.min}</button><button class="ib" data-x title="关闭">${ICON.x}</button>`;
+    $('#subs').innerHTML = t.subs.map(([k, n]) => `<button data-sub="${k}" class="${S.sub[S.tab] === k ? 'on' : ''}">${n}</button>`).join('');
+    $('#nav').innerHTML = TABS.map(x => `<button data-tab="${x.k}" class="${S.tab === x.k ? 'on' : ''}">${ICON[x.i]}<span>${x.n}</span></button>`).join('');
+}
+function drawBusy() {
+    let b = $('#busy');
+    if (!S.busy) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('div'); b.id = 'busy'; b.className = 'busy'; document.getElementById('app').appendChild(b); }
+    b.innerHTML = `<i></i>${esc(S.busyText)}…<button data-stop>停止</button>`;
+}
+function render() {
+    drawHead();
+    const m = $('#main'); const k = S.sub[S.tab];
+    const fn = VIEW[k]; m.innerHTML = fn ? fn() : '';
+    const fab = $('#fab'); if (fab) fab.remove();
+    if (['follow', 'alt', 'chao'].includes(k) && (k !== 'alt' || idolIsUser())) {
+        const f = document.createElement('button'); f.id = 'fab'; f.className = 'fab'; f.innerHTML = ICON.pen; f.dataset.compose = k; document.getElementById('app').appendChild(f);
+    }
+    drawBusy();
+    if (S.stack.length) drawPage();
+}
+
+const VIEW = {
+    follow: () => D.L.follow.length ? D.L.follow.map(p => postHTML(p)).join('') : emptyHTML('☆', `还没有微博。点右上角刷新，${idolName()}和身边的人会开始发博。`, '刷新关注', 'follow'),
+    hot: () => D.L.hot.length ? D.L.hot.map(p => postHTML(p)).join('') : emptyHTML('🔥', '看看路人、营销号、黑粉都在说什么。', '刷新热门', 'hot'),
+    hs: () => {
+        if (!D.L.hs.length) return emptyHTML('📈', '热搜榜空着。', '刷新热搜', 'hs');
+        return `<div class="card" style="padding:10px 14px;margin-top:0"><div style="display:flex;align-items:center;gap:8px"><b>微博热搜</b><span class="meta">实时</span><button class="btn sm gh" style="margin-left:auto" data-evmenu>触发事件</button></div></div>` + D.L.hs.map((h, i) => `<div class="hs-row" data-hs="${h.id}"><span class="n ${i < 3 ? 't' : ''}">${i + 1}</span><div class="t"><div>${esc(h.t)} ${h.tag ? `<span class="bdg ${esc(h.tag)}">${esc(h.tag)}</span>` : ''}</div><div class="h">${num(h.heat)}${h.rel ? ' · 与TA有关' : ''}</div></div></div>`).join('');
+    },
+    alt: () => {
+        const head = idolIsUser()
+            ? `<div class="card rnd"><b>${esc(D.cfg.altNick || '我的小号')}</b><div class="meta">只有你知道这是你。右下角可以自己发，也可以刷新让它自动发。</div></div>`
+            : `<div class="card rnd"><div class="pt">${avatar(D.cfg.altNick || '?', '', 'alt')}<div style="flex:1"><b>${esc(D.cfg.altNick || '一个神秘账号')}</b><div class="meta">${D.cfg.altFound ? `已确认：这是${esc(charName())}的小号` : '粉丝 12 · 关注 3 · 总觉得哪里眼熟'}</div></div>${!D.cfg.altFound && D.L.alt.length ? '<button class="btn sm" data-found>我认出来了</button>' : ''}</div></div>`;
+        return head + (D.L.alt.length ? D.L.alt.map(p => postHTML(p)).join('') : emptyHTML('🔒', '这里会出现一个没人知道的私密小号。', '看看小号', 'alt'));
+    },
+    chao: () => {
+        const cp = S.chaoMode === 'cp'; const list = D.L[cp ? 'cp' : 'chao'];
+        const signed = D.me.signed === today();
+        const head = `<div class="seg"><button data-chao="solo" class="${cp ? '' : 'on'}">${esc(idolName())}超话</button><button data-chao="cp" class="${cp ? 'on' : ''}">CP超话${D.cpName ? '·' + esc(D.cpName) : ''}</button></div>
+<div class="card rnd"><div class="pt"><div class="av" style="background:var(--ac)">#</div><div style="flex:1"><b>${cp ? esc(D.cpName || 'CP超话') : esc(idolName()) + '超话'}</b><div class="meta">${idolIsUser() ? '粉丝们在这里聚集' : `我的超话等级 Lv.${lv()} · 已连续签到 ${D.me.signDays || 0} 天`}</div></div>${idolIsUser() ? '' : `<button class="btn sm ${signed ? 'gh' : ''}" data-sign ${signed ? 'disabled' : ''}>${signed ? '已签到' : '签到'}</button>`}</div></div>`;
+        return head + (list.length ? list.map(p => postHTML(p)).join('') : emptyHTML(cp ? '💞' : '#', cp ? '磕糖、扣细节、写同人的 CP 粉都在这。' : '打卡、安利、返图、控评任务。', '刷新', 'chao'));
+    },
+    hyh: () => {
+        const h = D.hyh; if (!h) return emptyHTML('🎀', '粉丝后援会：应援项目、集资、公告。', '进入后援会', 'hyh');
+        return `<div class="card rnd"><div class="pt"><div class="av" style="background:var(--pink)">援</div><div style="flex:1"><b>${esc(h.name)}</b><div class="meta">${esc(clip(h.intro, 60))}</div></div></div>${idolIsUser() ? '' : `<div class="kv"><div><b>${D.me.coins}</b><span>我的星币</span></div><div><b>${num(h.myTotal || 0)}</b><span>我已集资</span></div><div><b>Lv.${lv()}</b><span>粉丝等级</span></div></div>`}</div>
+<div class="sec-t">应援项目</div>${h.projects.map(p => `<div class="card rnd"><div style="display:flex;align-items:center"><b style="flex:1">${esc(p.name)}</b><span class="meta">${esc(p.end)}</span></div><div class="meta" style="margin:4px 0 8px">${esc(p.desc)}</div><div class="bar pk"><i style="width:${Math.min(100, p.raised / p.goal * 100)}%"></i></div><div style="display:flex;align-items:center;margin-top:6px"><span class="meta" style="flex:1">¥${num(p.raised)} / ¥${num(p.goal)}${p.mine ? ` · 我投了 ¥${p.mine}` : ''}</span>${idolIsUser() ? '' : `<button class="btn sm" data-fund="${p.id}">集资</button>`}</div></div>`).join('')}
+<div class="sec-t">公告</div>${h.notice.map(n => `<div class="card rnd notice-c"><b>${esc(n.t)}</b><div class="tx" style="font-size:14px">${rich(n.txt)}</div></div>`).join('')}
+<div class="sec-t">集资榜</div><div class="card rnd">${rankList(h)}</div>`;
+    },
+    charts: () => {
+        if (!D.L.charts.length) return emptyHTML('🏆', '超话榜、音乐榜、带货榜……一起打榜做数据。', '刷新榜单', 'charts');
+        return (D.tip ? `<div class="card rnd" style="background:linear-gradient(90deg,rgba(242,98,46,.12),rgba(255,95,143,.12))"><b>打榜口号</b><div>${esc(D.tip)}</div>${idolIsUser() ? '' : '<div class="btns"><button class="btn sm" data-data>做数据 +经验</button></div>'}</div>` : '') +
+            D.L.charts.map(c => `<div class="card rnd"><b>${esc(c.name)}</b>${(c.list || []).map((r, i) => `<div class="rank-r ${r.me ? 'me' : ''}"><span class="n">${i + 1}</span><span>${esc(r.name)}</span><span class="v">${esc(r.val)}</span></div>`).join('')}</div>`).join('');
+    },
+    gossip: () => D.L.gossip.length ? D.L.gossip.map(t => `<div class="thr" data-thr="${t.id}"><div class="meta">${esc(t.board || '匿名版')}</div><div class="tt">${esc(t.title)}</div><div class="meta" style="margin-top:3px">${esc(clip(t.txt, 60))}</div><div class="meta">${(t.floors || []).length} 回复 · ${ago(t.time)}</div></div>`).join('') : emptyHTML('🍉', '豆瓣、小红书的扒皮帖和八卦楼。', '刷新八卦', 'gossip'),
+    live: () => {
+        const l = D.L.live;
+        return `<div class="card rnd" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b>${idolIsUser() ? '我的直播间' : esc(idolName()) + '的直播间'}</b><div class="meta">弹幕、礼物，${idolIsUser() ? '你说的话粉丝会回应' : 'TA 可能会念到你的弹幕'}</div></div><button class="btn sm" data-gen="live">${idolIsUser() ? '开播' : '进直播'}</button></div>` +
+            (l.length ? '<div class="sec-t">直播记录</div>' + l.map(x => `<button class="row" data-live="${x.id}"><span class="t">${esc(x.title)}<span class="s">${num(x.ppl)} 人看过 · ${ago(x.time)}</span></span><span class="v">›</span></button>`).join('') : '');
+    },
+    show: () => D.L.show.length ? D.L.show.map(e => `<div class="card rnd" data-show="${e.id}"><div style="display:flex;gap:6px;align-items:center"><span class="tag ac">${esc(e.type || '节目')}</span><b>${esc(e.name)}</b><span class="meta">${esc(e.ep || '')}</span></div><div class="tx" style="font-size:14px">${esc(clip(e.scene, 90))}</div><div class="meta">${(e.dm || []).length} 条弹幕 ›</div></div>`).join('') : emptyHTML('📺', '综艺、剧集、采访的名场面和弹幕。', '刷新播出', 'show'),
+    sched: () => `<div class="grid4"><button class="gi" data-act="encounter"><span class="e">🚶</span>偶遇</button><button class="gi" data-act="award"><span class="e">🏆</span>颁奖典礼</button><button class="gi" data-evmenu><span class="e">⚡</span>事件</button><button class="gi" data-act="stories"><span class="e">📖</span>经历</button></div>` +
+        (D.L.sched.length ? `<div class="card rnd"><b>行程日历</b>${D.L.sched.map(e => `<div class="ev"><div class="d"><b>${esc(String(e.date || '').split('-').pop())}</b><span>${esc(e.date)}</span></div><div style="flex:1"><div>${esc(e.title)} <span class="tag">${esc(e.type || '')}</span></div><div class="meta">${esc(e.time || '')} ${esc(e.place || '')}</div></div></div>`).join('')}</div>` : emptyHTML('🗓', '航班、录制、演唱会、颁奖……', '刷新行程', 'sched')),
+    shop: () => {
+        const inv = D.me.inv || [];
+        return `<div class="card rnd" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b>星币 ${D.me.coins}</b><div class="meta">签到、做数据、互动都能赚 · 已收 ${inv.length} 件</div></div><button class="btn sm gh" data-act="inv">我的收藏柜</button><button class="btn sm" data-act="gacha">抽小卡 30</button></div>` +
+            (D.L.shop.length ? `<div class="shop">${D.L.shop.map(x => `<div class="it"><div class="im">${({ 专辑: '💿', 小卡: '🃏', 周边: '🧸', 代言: '🛍', 门票: '🎫' })[x.type] || '🎁'}</div><div class="n">${esc(x.name)}</div><div class="ds">${esc(x.desc)}</div><div style="display:flex;align-items:center"><span class="p" style="flex:1">${+x.price || 0} 币</span><button class="btn sm" data-buy="${x.id}">买</button></div></div>`).join('')}</div>` : emptyHTML('🛍', '专辑、小卡、周边、代言……', '进商城', 'shop'));
+    },
+    dm: () => {
+        const th = dmThreads();
+        return th.map(t => { const last = (D.dm[t.k] || []).slice(-1)[0]; return `<button class="row" data-dm="${t.k}">${avatar(t.name, '', t.kind)}<span class="t"><b>${esc(t.name)}</b>${t.tag ? ` <span class="tag ${t.hot ? 'pk' : ''}">${t.tag}</span>` : ''}<span class="s">${esc(last ? clip(last.txt, 26) : t.hint)}</span></span><span class="v">›</span></button>`; }).join('');
+    },
+    group: () => `<div class="chat" id="gchat">${D.group.length ? D.group.map(m => msgHTML(m.au === myNick(), m.au, m.txt)).join('') : emptyHTML('👥', '粉丝群：控评任务、饭拍、发疯。', '进群看看', 'group')}</div>`,
+    notice: () => D.L.notice.length ? D.L.notice.map(n => `<div class="card rnd ${n.type === '公告' ? 'notice-c' : ''}"><div class="pt">${avatar(n.au || n.type, 's')}<div style="flex:1"><b>${esc(n.au || '系统')}</b> <span class="tag ${n.type === '翻牌' ? 'pk' : n.type === '公告' ? 'ac' : ''}">${esc(n.type || '')}</span><div class="meta">${ago(n.time)}</div></div></div><div class="tx" style="font-size:14px">${rich(n.txt)}</div></div>`).join('') : emptyHTML('🔔', '公司公告、律师函、@我、翻牌。', '刷新通知', 'notice'),
+    phone: () => {
+        const p = D.phone;
+        if (!p) return emptyHTML('📱', `偷看${esc(idolReal())}的手机：聊天、相册、备忘录、搜索记录。`, '解锁手机', 'phone');
+        return `<div class="phone-t">聊天</div>${(p.chats || []).map((c, i) => `<button class="row" data-pchat="${i}">${avatar(c.with, 's')}<span class="t"><b>${esc(c.with)}</b><span class="s">${esc(clip(((c.msgs || []).slice(-1)[0] || {}).txt, 28))}</span></span><span class="v">›</span></button>`).join('')}
+<div class="phone-t">相册</div><div class="pics" style="padding:0 12px">${(p.album || []).map(x => `<div class="pic">${esc(clip(x, 40))}</div>`).join('')}</div>
+<div class="phone-t">备忘录</div>${(p.memo || []).map(m => `<div class="card rnd"><b>${esc(m.t)}</b><div class="tx" style="font-size:14px">${esc(m.txt)}</div></div>`).join('')}
+<div class="phone-t">搜索记录</div><div class="card rnd">${(p.search || []).map(x => `<div style="padding:4px 0">🔍 ${esc(x)}</div>`).join('')}</div>
+${(p.music || []).length ? `<div class="phone-t">最近在听</div><div class="card rnd">${p.music.map(x => `<div style="padding:4px 0">♪ ${esc(x)}</div>`).join('')}</div>` : ''}`;
+    },
+};
+function rankList(h) {
+    const arr = (h.rank || []).slice();
+    if (!idolIsUser() && h.myTotal) arr.push({ au: myNick(), amt: h.myTotal, me: 1 });
+    arr.sort((a, b) => b.amt - a.amt);
+    return arr.slice(0, 10).map((r, i) => `<div class="rank-r ${r.me ? 'me' : ''}"><span class="n">${i + 1}</span><span>${esc(r.au)}</span><span class="v">¥${num(r.amt)}</span></div>`).join('');
+}
+function msgHTML(me, who, txt) { return `<div class="msg ${me ? 'me' : ''}">${avatar(who, 's', me ? 'me' : undefined)}<div>${me ? '' : `<div class="who">${esc(who)}</div>`}<div class="bub">${rich(txt)}</div></div></div>`; }
+function dmThreads() {
+    const t = [];
+    if (!idolIsUser()) {
+        t.push({ k: 'idol', name: idolName(), kind: 'idol', tag: '大号', hint: '公开账号，私信要看心情', hot: 1 });
+        if (D.cfg.altFound && D.cfg.altNick) t.push({ k: 'alt', name: D.cfg.altNick, kind: 'alt', tag: '小号', hint: '只有你知道是TA' });
+    } else {
+        t.push({ k: 'char', name: charName(), kind: 'char', tag: D.cfg.charRole === '自定义' ? '' : D.cfg.charRole, hint: '私信', hot: 1 });
+        t.push({ k: 'fans', name: '粉丝私信', tag: '', hint: '一堆粉丝私信你' });
+    }
+    D.cfg.group.filter(g => g.name).forEach((g, i) => t.push({ k: 'm' + i, name: g.name, tag: '成员', hint: g.desc || '' }));
+    t.push({ k: 'agent', name: '经纪人', tag: '', hint: '工作安排' });
+    return t;
+}
+
+/* ================= 子页面 ================= */
+function push(pg) { S.stack.push(pg); drawPage(); }
+function pop() { S.stack.pop(); const el = $('#page'); if (el) el.remove(); if (S.stack.length) drawPage(); else render(); }
+function drawPage() {
+    const pg = S.stack[S.stack.length - 1]; if (!pg) return;
+    let el = $('#page');
+    const isNew = !el || el.dataset.id !== pg.id;
+    if (!el) { el = document.createElement('div'); el.id = 'page'; el.className = 'page'; document.getElementById('app').appendChild(el); }
+    if (!isNew) el.style.animation = 'none';
+    el.dataset.id = pg.id;
+    const keep = isNew ? 0 : ($('.pbody', el) || {}).scrollTop || 0;
+    const r = PAGES[pg.t](pg);
+    el.innerHTML = `<div class="hd"><button class="ib" data-back>${ICON.back}</button><h1>${esc(r.title)}</h1>${r.right || ''}</div><main class="pbody" style="${r.dark ? 'background:#1b1416' : ''}">${r.body}</main>${r.foot || ''}`;
+    const b = $('.pbody', el);
+    if (r.bottom) b.scrollTop = b.scrollHeight; else b.scrollTop = keep;
+    if (r.after) r.after(el);
+}
+const PAGES = {
+    post: pg => {
+        const p = findPost(pg.pid); if (!p) return { title: '微博', body: '<div class="empty">这条微博不见了</div>' };
+        return {
+            title: '微博正文', right: `<button class="ib" data-shot="${p.id}" title="截图">📷</button>`,
+            body: postHTML(p, { full: true }) + `<div class="card" style="margin-top:0"><b>评论 ${p.cm.length}</b>${p.cm.map(c => `<div class="cm">${avatar(c.au, 's', c.au === myNick() ? 'me' : undefined)}<div class="b"><div class="nm ${c.idol ? 'idol' : ''}" style="font-size:13.5px">${esc(c.au)}${c.idol ? '<span class="vb">V</span><span class="tag ac">翻牌</span>' : ''}${c.au === myNick() ? '<span class="tag">我</span>' : ''}</div><div class="tx">${c.reply ? `回复 <span class="at">@${esc(c.reply)}</span>：` : ''}${rich(c.txt)}</div></div></div>`).join('')}</div>`
+                + `<div class="btns" style="padding:0 14px 20px"><button class="btn sm gh" data-more-cm="${p.id}">加载更多评论</button><button class="btn sm gh" data-tochat="${p.id}">发到正文</button></div>`,
+            foot: `<div class="inbar"><input id="cmin" placeholder="${idolIsUser() ? '以爱豆身份回复…' : '以「' + esc(myNick()) + '」评论…'}"><button class="btn sm" data-send-cm="${p.id}">发送</button></div>`,
+        };
+    },
+    hs: pg => {
+        const h = D.L.hs.find(x => x.id === pg.hid); if (!h) return { title: '热搜', body: '' };
+        return { title: '#' + h.t + '#', body: `<div class="card" style="margin-top:0"><div class="meta">热度 ${num(h.heat)}</div>${h.intro ? `<div class="tx">${esc(h.intro)}</div>` : ''}</div>` + ((h.posts || []).length ? h.posts.map(p => postHTML(p)).join('') + `<div class="btns" style="justify-content:center;padding-bottom:20px"><button class="btn sm gh" data-hsmore="${h.id}">加载更多</button></div>` : `<div class="empty">正在加载讨论…</div>`) };
+    },
+    thr: pg => {
+        const t = D.L.gossip.find(x => x.id === pg.tid); if (!t) return { title: '帖子', body: '' };
+        return { title: t.board || '八卦', body: `<div class="card" style="margin-top:0"><div style="font-weight:700;font-size:17px">${esc(t.title)}</div><div class="meta">楼主 · ${ago(t.time)}</div><div class="tx">${esc(t.txt)}</div></div><div class="card">${(t.floors || []).map((f, i) => `<div class="floor"><div class="fl">${i + 2}楼 · ${esc(f.au)}${f.me ? ' <span class="tag">我</span>' : ''}</div>${rich(f.txt)}</div>`).join('')}</div><div class="btns" style="padding:0 14px 20px"><button class="btn sm gh" data-tochat-thr="${t.id}">发到正文</button></div>`, foot: `<div class="inbar"><input id="thin" placeholder="匿名回帖…"><button class="btn sm" data-thr-send="${t.id}">回帖</button></div>` };
+    },
+    live: pg => {
+        const L = D.L.live.find(x => x.id === pg.lid); if (!L) return { title: '直播', body: '' };
+        const line = x => x.w === 'idol' ? `<div class="ln-i"><b style="color:#ffb8cf">${esc(x.au || idolName())}：</b>${esc(x.txt)}</div>` : x.w === 'gift' ? `<div class="ln-g">🎁 ${esc(x.au || '')} ${esc(x.txt)}</div>` : x.w === 'sys' ? `<div class="ln-s">${esc(x.txt)}</div>` : `<div class="ln-d ${x.me ? 'me' : ''}"><b>${esc(x.au || '弹幕')}</b>${esc(x.txt)}</div>`;
+        return {
+            title: L.title, dark: 1, bottom: 1,
+            body: `<div class="live"><div class="stage"><span class="lv">LIVE</span><span class="ppl">${num(L.ppl)} 在看</span>${esc(idolName())} 正在直播</div><div class="lines">${L.lines.map(line).join('')}</div><div class="btns" style="justify-content:center;padding:10px"><button class="btn sm gh" data-live-more="${L.id}">继续看</button></div></div>`,
+            foot: `<div class="inbar" style="background:#241a1d;border-color:#35282c"><input id="lvin" placeholder="${idolIsUser() ? '对镜头说话…' : '发弹幕…'}" style="background:#33262a;border-color:#3d2e33;color:#fff">${idolIsUser() ? '' : `<button class="btn sm gh" data-gift="${L.id}">礼物</button>`}<button class="btn sm" data-live-send="${L.id}">发送</button></div>`,
+        };
+    },
+    show: pg => {
+        const e = D.L.show.find(x => x.id === pg.eid); if (!e) return { title: '节目', body: '' };
+        return { title: e.name, body: `<div class="card" style="margin-top:0"><span class="tag ac">${esc(e.type)}</span> <span class="meta">${esc(e.ep || '')}</span><div class="story" style="margin-top:8px">${esc(e.scene)}</div>${e.rumor ? `<div class="mini-cm"><b>同框绯闻：</b>${esc(e.rumor)}</div>` : ''}</div><div class="sec-t">弹幕</div><div class="card">${(e.dm || []).map(d => `<div style="padding:3px 0;font-size:14px">${esc(d)}</div>`).join('')}</div><div class="btns" style="padding:0 14px 20px"><button class="btn sm gh" data-tochat-show="${e.id}">发到正文</button></div>` };
+    },
+    story: pg => {
+        const s = D.L.stories.find(x => x.id === pg.sid); if (!s) return { title: '经历', body: '' };
+        return { title: s.title, body: `<div class="card" style="margin-top:0"><span class="tag ac">${esc(s.kind)}</span> <span class="meta">${ago(s.time)}</span><div class="story" style="margin-top:8px">${esc(s.txt)}</div></div><div class="btns" style="padding:0 14px 20px"><button class="btn sm" data-tochat-story="${s.id}">发到正文</button></div>` };
+    },
+    stories: () => ({ title: '经历', body: D.L.stories.length ? D.L.stories.map(s => `<button class="row" data-story="${s.id}"><span class="t"><b>${esc(s.title)}</b> <span class="tag">${esc(s.kind)}</span><span class="s">${esc(clip(s.txt, 30))}</span></span><span class="v">${ago(s.time)}</span></button>`).join('') : '<div class="empty">偶遇、颁奖、事件都会记在这里。</div>' }),
+    dm: pg => {
+        const t = dmThreads().find(x => x.k === pg.k) || { name: '私信' };
+        const list = D.dm[pg.k] || [];
+        return { title: t.name, bottom: 1, body: `<div class="chat">${list.length ? list.map(m => msgHTML(m.me, m.me ? myNick() : (m.au || t.name), m.txt)).join('') : `<div class="empty">${pg.k === 'idol' ? '给爱豆大号发私信，TA 回不回看缘分（粉丝等级越高越容易）。' : '说点什么吧。'}</div>`}</div>`, foot: `<div class="inbar"><input id="dmin" placeholder="发私信…"><button class="btn sm gh" data-dm-wait="${pg.k}" title="让对方先发">等回复</button><button class="btn sm" data-dm-send="${pg.k}">发送</button></div>` };
+    },
+    pchat: pg => {
+        const c = (D.phone && D.phone.chats || [])[pg.i]; if (!c) return { title: '聊天', body: '' };
+        return { title: c.with, body: `<div class="chat">${(c.msgs || []).map(m => msgHTML(!!m.me, m.me ? idolReal() : c.with, m.txt)).join('')}</div>` };
+    },
+    me: () => {
+        const m = D.me; const u = idolIsUser();
+        const bar = (n, v, max, cls, txt) => `<div class="stat"><span>${n}</span><div class="bar ${cls}"><i style="width:${Math.min(100, v / max * 100)}%"></i></div><em>${txt}</em></div>`;
+        const lvPct = (m.exp - lvPrev()) / Math.max(1, lvNext() - lvPrev()) * 100;
+        return {
+            title: '我', right: `<button class="ib" data-settings>${ICON.set}</button>`,
+            body: `<div class="prof"><div class="pt">${avatar(myNick(), '', 'me')}<div><div class="nm">${esc(myNick())}${u ? '<span class="vb">V</span>' : ''}</div><div class="meta">${u ? `爱豆本人 · ${esc(charName())}是你的${esc(D.cfg.charRole === '自定义' ? (D.cfg.roleNote || '身边人') : D.cfg.charRole)}` : `${fanName() ? esc(fanName()) + ' · ' : ''}${m.exposed ? '已曝光的嫂子' : '隐藏的嫂子'}`}</div></div></div></div>
+<div class="card rnd">${u ? '' : `<div class="stat"><span>粉丝等级</span><div class="bar"><i style="width:${lvPct}%"></i></div><em>Lv.${lv()}</em></div>`}
+${bar('亲密度', m.intim, 100, 'pk', m.intim + '/100')}
+${u ? '' : bar('暴露值', m.expose, 100, 'rd', m.expose + '/100')}
+<div class="kv"><div><b>${m.coins}</b><span>星币</span></div><div><b>${m.fav.length}</b><span>收藏</span></div><div><b>${(m.inv || []).length}</b><span>周边</span></div><div><b>${D.L.stories.length}</b><span>经历</span></div></div></div>
+<div class="sec-t">我的</div>
+<button class="row" data-act="favs"><span class="t">收藏的微博</span><span class="v">${m.fav.length} ›</span></button>
+<button class="row" data-act="shots"><span class="t">微博截图</span><span class="v">›</span></button>
+<button class="row" data-act="stories"><span class="t">经历（偶遇 / 颁奖 / 事件）</span><span class="v">${D.L.stories.length} ›</span></button>
+<button class="row" data-act="inv"><span class="t">收藏柜（周边 / 小卡）</span><span class="v">${(m.inv || []).length} ›</span></button>
+<div class="sec-t">触发事件</div>
+<div class="grid4" style="padding-top:0">${Object.entries(EVENTS).map(([k, e]) => `<button class="gi" data-ev="${k}"><span class="e">${({ scandal: '🕳', rival: '⚔️', collapse: '🏚', expose: '📸', annual: '🗓', comeback: '💿' })[k]}</span>${e.n}</button>`).join('')}<button class="gi" data-act="encounter"><span class="e">🚶</span>偶遇</button><button class="gi" data-act="award"><span class="e">🏆</span>颁奖典礼</button></div>
+<div class="sec-t">其它</div>
+<button class="row" data-settings><span class="t">设置（身份、团体、接口）</span><span class="v">›</span></button>
+<button class="row" data-act="reset"><span class="t" style="color:#d7263d">清空这张卡的星博数据</span></button>
+<p class="hint" style="padding:8px 14px 24px">数据按角色卡分开存。星博 v${P.XingboST ? P.XingboST.version : ''}</p>`,
+        };
+    },
+    favs: () => ({ title: '收藏', body: D.me.fav.length ? D.me.fav.map(f => findPost(f.id) ? postHTML(findPost(f.id)) : '').join('') : '<div class="empty">在微博下面点 ☆ 收藏。</div>' }),
+    shots: () => ({ title: '微博截图', body: `<p class="hint" style="padding:10px 14px 0">在微博正文页右上角点 📷 生成微博样式截图，可以保存到手机。已截图：</p>` + ((D.shots || []).length ? D.shots.map(id => findPost(id) ? `<button class="row" data-shot="${id}"><span class="t">${esc(clip(findPost(id).txt, 30))}<span class="s">${esc(findPost(id).au)}</span></span><span class="v">📷</span></button>` : '').join('') : '<div class="empty">还没有截图</div>') }),
+    inv: () => ({ title: '收藏柜', body: (D.me.inv || []).length ? `<div class="shop">${D.me.inv.map(x => `<div class="it"><div class="im">${x.type === '小卡' ? '🃏' : x.type === '专辑' ? '💿' : '🎁'}</div><div class="n">${esc(x.name)}</div><div class="ds">${esc(x.desc || '')}${x.rare ? ` <span class="tag pk">${esc(x.rare)}</span>` : ''}</div></div>`).join('')}</div>` : '<div class="empty">去商城买点东西或者抽小卡。</div>' }),
+    settings: () => {
+        const c = D.cfg, s = SET.get();
+        const roles = ['秘密恋人', '经纪人', '助理', '队友', '粉丝', '站姐', '对家', '前任', '自定义'];
+        return {
+            title: '设置',
+            body: `<div class="card rnd"><b>谁是爱豆</b><div class="seg" style="margin:8px 0 0"><button data-idol="char" class="${c.idolWho === 'char' ? 'on' : ''}">${esc(charName())}（角色）</button><button data-idol="user" class="${c.idolWho === 'user' ? 'on' : ''}">${esc(userName())}（我）</button></div>
+<p class="hint">${c.idolWho === 'char' ? `角色当爱豆时，你是TA秘密交往的恋人（嫂子），有自己的小号混在粉丝里。` : '你当爱豆时，选角色是什么身份。'}</p>
+${c.idolWho === 'user' ? `<div class="fld"><label>${esc(charName())}的身份</label><select id="s-role">${roles.map(r => `<option ${c.charRole === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div>` : ''}
+<div class="fld"><label>补充关系设定（可空）</label><input id="s-rnote" value="${esc(c.roleNote)}" placeholder="比如：地下恋两年 / 自定义身份写这里"></div>
+<div class="fld"><label>爱豆的艺名 / 微博名（空 = 用名字）</label><input id="s-iname" value="${esc(c.idolName)}" placeholder="${esc(idolReal())}"></div>
+<div class="fld"><label>粉丝名（可空）</label><input id="s-fname" value="${esc(c.fanName)}" placeholder="比如：小太阳"></div>
+${c.idolWho === 'char' ? `<div class="fld"><label>我的微博昵称</label><input id="s-nick" value="${esc(c.myNick)}" placeholder="${esc(userName())}"></div>` : ''}
+<div class="fld"><label>私密小号昵称（空 = 让 AI 起）</label><input id="s-alt" value="${esc(c.altNick)}"></div></div>
+<div class="card rnd"><b>团体 / 同公司成员</b><p class="hint">一张卡里有多个成员时填，每人有自己的账号和粉丝。头像可以填图片网址。</p><div id="grp">${c.group.map((g, i) => grpRow(g, i)).join('')}</div><div class="btns"><button class="btn sm gh" data-grp-add>加成员</button></div></div>
+<div class="card rnd"><b>生成接口</b><div class="seg" style="margin:8px 0 0"><button data-mode="st" class="${s.mode !== 'custom' ? 'on' : ''}">用酒馆当前连接</button><button data-mode="custom" class="${s.mode === 'custom' ? 'on' : ''}">自定义 API</button></div>
+${s.mode === 'custom' ? `<div class="fld"><label>接口网址</label><input id="a-url" value="${esc(s.url)}" placeholder="https://xxx.com/v1"></div><div class="fld"><label>密钥</label><input id="a-key" type="password" value="${esc(s.key)}" placeholder="sk-..."></div><div class="fld"><label>模型</label><div style="display:flex;gap:6px"><input id="a-model" value="${esc(s.model)}" placeholder="先拉取再选"><button class="btn sm" data-pull style="flex:none">拉取模型</button></div><div id="mlist"></div></div><div class="fld"><label>温度 ${s.temp}</label><input id="a-temp" type="range" min="0" max="1.5" step="0.05" value="${s.temp}" style="padding:0"></div>` : '<p class="hint">走酒馆当前的 API 和你的预设，不会写进聊天记录。</p>'}
+<div class="fld"><label>最大回复长度</label><input id="a-max" type="number" value="${s.maxTok}"></div>
+<div class="fld"><label>参考最近几条正文</label><input id="a-ctx" type="number" value="${s.ctxN}"></div>
+<div class="btns"><button class="btn sm gh" data-test>测试接口</button></div></div>
+<div class="card rnd"><b>外观</b><div class="seg" style="margin:8px 0 0"><button data-thm="light" class="${s.theme !== 'dark' ? 'on' : ''}">浅色</button><button data-thm="dark" class="${s.theme === 'dark' ? 'on' : ''}">深色</button></div></div>
+<div class="btns" style="padding:4px 14px 30px"><button class="btn" data-save-set>保存</button></div>`,
+        };
+    },
+};
+function grpRow(g, i) { return `<div class="fld" data-gi="${i}" style="display:flex;gap:6px;flex-wrap:wrap"><input class="g-n" value="${esc(g.name)}" placeholder="名字" style="flex:1;min-width:80px"><input class="g-d" value="${esc(g.desc || '')}" placeholder="人设一句" style="flex:2;min-width:120px"><input class="g-i" value="${esc(g.img || '')}" placeholder="头像网址(可空)" style="flex:2;min-width:120px"><button class="btn sm gh" data-grp-del="${i}">删</button></div>`; }
+function readSettings() {
+    const el = $('#page'); if (!el) return;
+    const v = id => { const x = $('#' + id, el); return x ? x.value.trim() : null; };
+    const c = D.cfg;
+    if (v('s-role') != null) c.charRole = v('s-role');
+    c.roleNote = v('s-rnote') ?? c.roleNote; c.idolName = v('s-iname') ?? c.idolName; c.fanName = v('s-fname') ?? c.fanName;
+    if (v('s-nick') != null) c.myNick = v('s-nick');
+    if (v('s-alt') != null) c.altNick = v('s-alt');
+    c.group = $$('[data-gi]', el).map(r => ({ name: $('.g-n', r).value.trim(), desc: $('.g-d', r).value.trim(), img: $('.g-i', r).value.trim() })).filter(g => g.name || g.desc);
+    const p = {};
+    if (v('a-url') != null) { p.url = v('a-url'); p.key = v('a-key'); p.model = v('a-model'); p.temp = +v('a-temp'); }
+    if (v('a-max') != null) p.maxTok = +v('a-max') || 6000;
+    if (v('a-ctx') != null) p.ctxN = Math.max(0, +v('a-ctx') || 0);
+    SET.set(p); save();
+}
+
+/* ================= 弹层 ================= */
+function toast(t, ms = 2200) { const o = $('.toast'); if (o) o.remove(); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.getElementById('app').appendChild(d); setTimeout(() => d.remove(), ms); }
+function sheet(title, html, onReady) {
+    closeSheet();
+    const m = document.createElement('div'); m.className = 'mask'; m.id = 'mask';
+    m.innerHTML = `<div class="sheet"><h3>${esc(title)}</h3>${html}</div>`;
+    m.addEventListener('click', e => { if (e.target === m) closeSheet(); });
+    document.getElementById('app').appendChild(m);
+    if (onReady) onReady($('.sheet', m));
+}
+function closeSheet() { const m = $('#mask'); if (m) m.remove(); }
+function confirmBox(title, txt, ok, fn) { sheet(title, `<p>${esc(txt)}</p><div class="btns"><button class="btn" data-ok>${esc(ok)}</button><button class="btn gh" data-cancel>取消</button></div>`, b => { $('[data-ok]', b).onclick = () => { closeSheet(); fn(); }; $('[data-cancel]', b).onclick = closeSheet; }); }
+function askText(title, ph, cb, multi) { sheet(title, `${multi ? `<textarea id="askv" placeholder="${esc(ph)}"></textarea>` : `<input id="askv" placeholder="${esc(ph)}">`}<div class="btns"><button class="btn" data-ok>确定</button><button class="btn gh" data-cancel>取消</button></div>`, b => { const i = $('#askv', b); setTimeout(() => i.focus(), 50); $('[data-ok]', b).onclick = () => { const v = i.value.trim(); closeSheet(); if (v) cb(v); }; $('[data-cancel]', b).onclick = closeSheet; }); }
+function evMenu() {
+    sheet('触发事件', `<div class="grid4" style="padding:0">${Object.entries(EVENTS).map(([k, e]) => `<button class="gi" style="background:var(--chip)" data-ev="${k}"><span class="e">${({ scandal: '🕳', rival: '⚔️', collapse: '🏚', expose: '📸', annual: '🗓', comeback: '💿' })[k]}</span>${e.n}</button>`).join('')}<button class="gi" style="background:var(--chip)" data-act="encounter"><span class="e">🚶</span>偶遇</button><button class="gi" style="background:var(--chip)" data-act="award"><span class="e">🏆</span>颁奖典礼</button></div><p class="hint">事件会生成热搜、微博和公告，也会记进「经历」。</p>`);
+}
+
+/* ================= 交互 ================= */
+async function commentOn(p, txt) {
+    p.cm.push({ au: myNick(), txt, idol: idolIsUser(), me: 1 }); drawPage();
+    if (!idolIsUser() && p.type === 'idol') { bump('expose', 2); addExp(2, '评论'); }
+    const flip = !idolIsUser() && Math.random() < Math.min(0.75, 0.12 + lv() * 0.03 + D.me.intim / 400);
+    const j = await ai(`微博：${p.au}：「${clip(p.txt, 300)}」\n已有评论：${p.cm.slice(-8).map(c => `${c.au}：${c.txt}`).join(' / ')}\n${idolIsUser() ? `爱豆本人（${idolName()}）刚回复了：「${txt}」，粉丝们炸了，疯狂回复。` : `「${myNick()}」刚评论：「${txt}」。${flip ? `这次爱豆「${idolName()}」会回复TA（翻牌，可以带点只有TA懂的偏爱，但别让别人看出来）。` : '爱豆这次没有回复。'}其他网友也可能回复TA或接着讨论。`}\n生成 3-5 条新评论，reply 填回复对象昵称（可空）。\n输出：{"cm":[{"au":"","txt":"","idol":false,"reply":""}]}`, '等评论');
+    const add = (j.cm || []).map(c => ({ au: String(c.au || '网友'), txt: String(c.txt || ''), idol: !!c.idol || c.au === idolName(), reply: c.reply || '' }));
+    p.cm.push(...add);
+    if (add.some(c => c.idol) && !idolIsUser()) { D.L.notice.unshift({ id: rid(), time: Date.now(), type: '翻牌', au: idolName(), txt: '回复了你的评论：' + add.find(c => c.idol).txt }); bump('intim', 3); addExp(6, '被翻牌'); toast(`${idolName()}翻牌了你！`); }
+    exposeCheck(); save();
+}
+async function compose(kind) {
+    const who = kind === 'alt' ? (D.cfg.altNick || '小号') : myNick();
+    askText(kind === 'chao' ? '在超话发帖' : kind === 'alt' ? '用小号发' : (idolIsUser() ? '以爱豆身份发微博' : '发微博'), '说点什么…', safe(async txt => {
+        const p = mkPost({ au: who, type: kind === 'alt' ? 'alt' : (idolIsUser() && kind !== 'chao' ? 'idol' : 'fan'), txt, like: 0, rt: 0, cm: [] }, { mine: 1, time: Date.now() });
+        const key = kind === 'chao' ? (S.chaoMode === 'cp' ? 'cp' : 'chao') : kind; D.L[key].unshift(p); render();
+        if (kind === 'chao' && !idolIsUser()) addExp(3, '发帖');
+        const j = await ai(`${who}${kind === 'alt' ? '（私密小号，几乎没人关注）' : idolIsUser() && kind !== 'chao' ? '（爱豆本人大号）' : kind === 'chao' ? '（在超话里）' : '（普通粉丝号）'}刚发了一条微博：「${txt}」\n${kind === 'alt' ? (idolIsUser() ? `生成 0-2 条路人评论，${charName()}可能偶然刷到（看身份决定要不要评论）。` : '生成 0-2 条路人评论。') : idolIsUser() && kind !== 'chao' ? `生成 8 条评论：粉丝、路人、黑粉、CP 粉，${charName()}（${D.cfg.charRole}）可能用大号或小号来评论。` : `生成 4-6 条评论${!idolIsUser() && Math.random() < 0.1 + lv() * 0.02 ? `，其中爱豆「${idolName()}」悄悄点赞或回复了（翻牌）` : ''}。`}给出点赞数 like 和转发数 rt。\n输出：{"like":123,"rt":4,"cm":[{"au":"","txt":"","idol":false,"reply":""}]}`, '等评论');
+        p.like = +j.like || 0; p.rt = +j.rt || 0;
+        p.cm.push(...(j.cm || []).map(c => ({ au: String(c.au || '网友'), txt: String(c.txt || ''), idol: !!c.idol || c.au === idolName(), reply: c.reply || '' })));
+        if (p.cm.some(c => c.idol) && !idolIsUser()) { bump('intim', 3); addExp(6, '被翻牌'); toast(`${idolName()}翻牌了你！`); }
+        save();
+    }), true);
+}
+async function dmSend(k, txt) {
+    const t = dmThreads().find(x => x.k === k) || { name: '对方' };
+    const list = D.dm[k] = D.dm[k] || [];
+    if (txt) { list.push({ me: 1, txt, time: Date.now() }); drawPage(); }
+    const who = t.name;
+    let rule = '';
+    if (k === 'idol') rule = Math.random() < Math.min(0.8, 0.15 + lv() * 0.03 + D.me.intim / 300) ? `${idolName()}这次会回（公开大号，措辞要像对粉丝，但你们是秘密恋人，会藏一点偏心）。` : `${idolName()}这次不回（公开大号私信太多）。输出空数组。`;
+    else if (k === 'alt') rule = `这是${charName()}的私密小号，TA知道${userName()}已经发现了，用小号私下聊天，更真实。`;
+    else if (k === 'char') rule = `${charName()}（身份：${D.cfg.charRole === '自定义' ? D.cfg.roleNote : D.cfg.charRole}）私信爱豆${userName()}，符合人设和正文近况。`;
+    else if (k === 'fans') rule = `很多不同的粉丝私信爱豆${userName()}，每条 au 为不同粉丝昵称，表白、求回复、发疯、偶尔有黑粉。`;
+    else if (k === 'agent') rule = `经纪人私信${idolIsUser() ? '爱豆' + userName() : userName() + '（经纪人知道或不知道恋情由剧情决定）'}，谈工作安排、舆情、提醒注意被拍。`;
+    else rule = `团体成员「${who}」私信，符合其人设。`;
+    const j = await ai(`私信对话（和「${who}」）。${rule}\n之前：\n${list.slice(-16).map(m => `${m.me ? myNick() : (m.au || who)}：${m.txt}`).join('\n') || '（无）'}\n${txt ? '' : '对方主动发消息。'}生成对方接下来 1-4 条消息。\n输出：{"msgs":[{"au":"发送者","txt":""}]}`, '对方输入中');
+    const arr = (j.msgs || []).map(m => typeof m === 'string' ? { txt: m } : m).filter(m => m.txt);
+    if (!arr.length && k === 'idol') toast('对方没有回复');
+    arr.forEach(m => list.push({ au: k === 'fans' ? (m.au || '粉丝') : who, txt: String(m.txt), time: Date.now() }));
+    if (arr.length && k === 'idol') { bump('intim', 2); addExp(4, '私信被回'); }
+    save();
+}
+async function shot(p) {
+    const W = 750, pad = 36, cv = document.createElement('canvas'), g = cv.getContext('2d');
+    const font = (s, w = 400) => `${w} ${s}px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif`;
+    const wrap = (text, size, maxW) => { g.font = font(size); const out = []; for (const para of String(text).split('\n')) { let line = ''; for (const ch of para) { if (g.measureText(line + ch).width > maxW) { out.push(line); line = ch; } else line += ch; } out.push(line); } return out; };
+    const body = wrap(p.txt, 30, W - pad * 2);
+    const cms = p.cm.slice(0, 4).map(c => wrap(`${c.au}${c.idol ? '（作者）' : ''}：${c.txt}`, 24, W - pad * 2 - 30));
+    const picRows = Math.ceil(Math.min(p.pics.length, 9) / 3); const ps = (W - pad * 2 - 16) / 3;
+    const H = pad + 90 + body.length * 46 + (picRows ? picRows * (ps + 8) + 10 : 0) + 80 + (cms.length ? cms.reduce((a, l) => a + l.length * 36 + 10, 30) : 0) + pad;
+    const dark = SET.get().theme === 'dark';
+    cv.width = W; cv.height = H;
+    g.fillStyle = dark ? '#1d1d1d' : '#fff'; g.fillRect(0, 0, W, H);
+    const avY = pad, avR = 36;
+    g.save(); g.beginPath(); g.arc(pad + avR, avY + avR, avR, 0, Math.PI * 2); g.clip();
+    g.fillStyle = colorOf(p.au); g.fillRect(pad, avY, avR * 2, avR * 2);
+    let imgSrc = p.type === 'idol' ? (idolIsUser() ? userImg() : charImg()) : (p.au === myNick() ? userImg() : '');
+    let drew = false;
+    if (imgSrc) { try { const im = new Image(); im.src = imgSrc; await im.decode(); g.drawImage(im, pad, avY, avR * 2, avR * 2); drew = true; } catch (e) { /* */ } }
+    if (!drew) { g.fillStyle = '#fff'; g.font = font(32, 700); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(p.au).slice(0, 1), pad + avR, avY + avR); g.textAlign = 'left'; }
+    g.restore(); g.textBaseline = 'alphabetic';
+    g.fillStyle = p.type === 'idol' ? '#f2622e' : (dark ? '#eee' : '#1f1d1b'); g.font = font(30, 600); g.fillText(p.au, pad + 90, avY + 32);
+    g.fillStyle = '#8a8580'; g.font = font(22); g.fillText(ago(p.time) + ' 来自 星博', pad + 90, avY + 66);
+    let y = pad + 90 + 36;
+    g.fillStyle = dark ? '#eee' : '#1f1d1b'; g.font = font(30);
+    for (const l of body) { g.fillText(l, pad, y); y += 46; }
+    if (picRows) {
+        y += 2;
+        p.pics.slice(0, 9).forEach((d, i) => { const x = pad + (i % 3) * (ps + 8), yy = y + Math.floor(i / 3) * (ps + 8); const gr = g.createLinearGradient(x, yy, x + ps, yy + ps); gr.addColorStop(0, dark ? '#4a3329' : '#f9d9c6'); gr.addColorStop(1, dark ? '#472c3b' : '#f3c0d6'); g.fillStyle = gr; g.fillRect(x, yy, ps, ps); g.fillStyle = dark ? '#e9cbbf' : '#6b4a3d'; g.font = font(18); wrap(d, 18, ps - 16).slice(0, 5).forEach((l, k) => g.fillText(l, x + 8, yy + ps - 10 - (Math.min(5, wrap(d, 18, ps - 16).length) - 1 - k) * 24)); });
+        y += picRows * (ps + 8) + 10;
+    }
+    g.strokeStyle = dark ? '#2b2b2b' : '#ebe8e4'; g.beginPath(); g.moveTo(pad, y); g.lineTo(W - pad, y); g.stroke();
+    g.fillStyle = '#8a8580'; g.font = font(24); g.textAlign = 'center';
+    [`转发 ${num(p.rt)}`, `评论 ${num(p.cm.length)}`, `赞 ${num(p.like)}`].forEach((s, i) => g.fillText(s, W / 6 * (i * 2 + 1), y + 46));
+    g.textAlign = 'left'; y += 80;
+    if (cms.length) {
+        g.fillStyle = dark ? '#262626' : '#f6f3ef'; g.fillRect(pad, y, W - pad * 2, cms.reduce((a, l) => a + l.length * 36 + 10, 20)); y += 38;
+        cms.forEach((ls, i) => { const c = p.cm[i]; ls.forEach((l, k) => { g.fillStyle = c.idol ? '#f2622e' : (dark ? '#ddd' : '#333'); g.font = font(24); g.fillText(l, pad + 15, y); y += 36; }); y += 10; });
+    }
+    const url = cv.toDataURL('image/png');
+    D.shots = D.shots || []; if (!D.shots.includes(p.id)) D.shots.unshift(p.id); save();
+    sheet('微博截图', `<img src="${url}" style="width:100%;border-radius:10px;border:1px solid var(--ln)"><p class="hint">长按图片可以保存；或者点下载。</p><div class="btns"><a class="btn" href="${url}" download="星博_${Date.now()}.png">下载</a><button class="btn gh" data-cancel>关闭</button></div>`, b => { $('[data-cancel]', b).onclick = closeSheet; });
+}
+async function pullModels() {
+    readSettings();
+    const s = SET.get(); if (!s.url) return toast('先填接口网址');
+    toast('正在拉取模型…');
+    try {
+        const r = await fetch(apiBase(s.url) + '/models', { headers: s.key ? { Authorization: 'Bearer ' + s.key } : {} });
+        if (!r.ok) throw new Error('接口返回 ' + r.status);
+        const j = await r.json(); const arr = Array.isArray(j) ? j : j.data || j.models || [];
+        const list = [...new Set(arr.map(m => typeof m === 'string' ? m : m.id || m.name).filter(Boolean))].sort();
+        SET.set({ models: list });
+        const el = $('#mlist'); if (el) el.innerHTML = `<input id="mq" placeholder="搜模型（共 ${list.length} 个）" style="margin-top:6px"><div id="mitems" style="max-height:220px;overflow:auto;margin-top:6px"></div>`;
+        const draw = q => { $('#mitems').innerHTML = list.filter(m => !q || m.toLowerCase().includes(q.toLowerCase())).slice(0, 200).map(m => `<button class="row" style="padding:9px 10px" data-pick="${esc(m)}"><span class="t" style="font-size:13.5px">${esc(m)}</span></button>`).join('') || '<p class="hint">没有匹配的</p>'; };
+        draw(''); $('#mq').oninput = e => draw(e.target.value);
+        toast(`拉到 ${list.length} 个模型`);
+    } catch (e) { toast('拉取失败：' + (e.message || e) + '。可以手动填模型名', 4000); }
+}
+
+document.addEventListener('click', async e => {
+    const T = e.target.closest('button,[data-post],[data-hs],[data-thr],[data-show],a'); if (!T) return;
+    const d = T.dataset;
+    if (d.x !== undefined) { try { P.XingboST.close(); } catch (er) { /* */ } return; }
+    if (d.min !== undefined) { e.stopPropagation(); try { P.XingboST.minimize(); } catch (er) { /* */ } return; }
+    if (d.stop !== undefined) { try { S.ctrl && S.ctrl.abort(); } catch (er) { /* */ } S.busy = 0; drawBusy(); return; }
+    if (d.tab) { S.tab = d.tab; S.stack = []; $('#page')?.remove(); render(); $('#main').scrollTop = 0; return; }
+    if (d.sub) { S.sub[S.tab] = d.sub; render(); $('#main').scrollTop = 0; return; }
+    if (d.back !== undefined) { if (S.stack[S.stack.length - 1]?.t === 'settings') readSettings(); pop(); return; }
+    if (d.me !== undefined) { push({ t: 'me', id: 'me' }); return; }
+    if (d.settings !== undefined) { push({ t: 'settings', id: 'settings' }); return; }
+    if (d.regen !== undefined) {
+        const k = S.sub[S.tab];
+        const map = { follow: 'follow', hot: 'hot', hs: 'hs', alt: 'alt', chao: 'chao', hyh: 'hyh', charts: 'charts', gossip: 'gossip', live: 'live', show: 'show', sched: 'sched', shop: 'shop', group: 'group', notice: 'notice', phone: 'phone' };
+        if (k === 'dm') return toast('点进私信里聊');
+        if (map[k]) await safe(GEN[map[k]])();
+        return;
+    }
+    if (d.gen) { await safe(GEN[d.gen])(); if (d.gen === 'live' && D.L.live[0]) push({ t: 'live', id: 'lv' + D.L.live[0].id, lid: D.L.live[0].id }); return; }
+    if (d.compose) { compose(d.compose); return; }
+    if (d.like) { const p = findPost(d.like); if (p) { p.liked = !p.liked; p.like += p.liked ? 1 : -1; if (p.liked && p.type === 'idol' && !idolIsUser()) bump('expose', 1); save(); S.stack.length ? drawPage() : render(); } return; }
+    if (d.rt) { const p = findPost(d.rt); if (p) { p.rted = !p.rted; p.rt += p.rted ? 1 : -1; if (p.rted && !idolIsUser()) { addExp(1); if (p.type === 'idol') bump('expose', 1); } save(); S.stack.length ? drawPage() : render(); } return; }
+    if (d.fav) { const p = findPost(d.fav); if (p) { const i = D.me.fav.findIndex(f => f.id === p.id); if (i >= 0) D.me.fav.splice(i, 1); else { D.me.fav.unshift({ id: p.id, p: JSON.parse(JSON.stringify(p)) }); toast('已收藏'); } save(); S.stack.length ? drawPage() : render(); } return; }
+    if (d.open) { push({ t: 'post', id: 'p' + d.open, pid: d.open }); return; }
+    if (d.more) { const p = findPost(d.more); if (p) sheet('更多', `<div class="btns"><button class="btn gh" data-shot="${p.id}">截图</button><button class="btn gh" data-tochat="${p.id}">发到正文</button><button class="btn gh" data-fav="${p.id}">收藏</button></div>`); return; }
+    if (d.shot) { closeSheet(); const p = findPost(d.shot); if (p) shot(p); return; }
+    if (d.tochat) { closeSheet(); const p = findPost(d.tochat); if (p) toChat(`（刷到一条微博）${p.au}：${p.txt}${p.cm.length ? '\n热评：' + p.cm.slice(0, 3).map(c => `${c.au}：${c.txt}`).join('；') : ''}`); return; }
+    if (d.tochatThr) { const t = D.L.gossip.find(x => x.id === d.tochatThr); if (t) toChat(`（刷到一个八卦帖）【${t.title}】${clip(t.txt, 200)}`); return; }
+    if (d.tochatShow) { const x = D.L.show.find(y => y.id === d.tochatShow); if (x) toChat(`（${x.name}${x.ep || ''}播出了）${clip(x.scene, 300)}`); return; }
+    if (d.tochatStory) { const x = D.L.stories.find(y => y.id === d.tochatStory); if (x) toChat(`（${x.kind}）${x.txt}`); return; }
+    if (d.sendCm) { const i = $('#cmin'); const v = i && i.value.trim(); if (!v) return; i.value = ''; const p = findPost(d.sendCm); if (p) await safe(commentOn)(p, v); return; }
+    if (d.moreCm) { const p = findPost(d.moreCm); if (!p) return; await safe(async () => { const j = await ai(`微博：${p.au}：「${clip(p.txt, 300)}」\n已有评论：${p.cm.slice(-10).map(c => `${c.au}：${c.txt}`).join(' / ')}\n再生成 6 条新评论（楼中楼互怼、控评、路人）。\n输出：{"cm":[{"au":"","txt":"","idol":false,"reply":""}]}`, '加载评论'); p.cm.push(...(j.cm || []).map(c => ({ au: String(c.au || '网友'), txt: String(c.txt || ''), idol: !!c.idol, reply: c.reply || '' }))); save(); })(); return; }
+    if (d.hs) { const h = D.L.hs.find(x => x.id === d.hs); if (!h) return; push({ t: 'hs', id: 'h' + h.id, hid: h.id }); if (!(h.posts || []).length) await safe(GEN.hsTopic)(h); return; }
+    if (d.hsmore) { const h = D.L.hs.find(x => x.id === d.hsmore); if (h) await safe(GEN.hsTopic)(h); return; }
+    if (d.found !== undefined) { confirmBox('认出小号', `你确定这个号是${charName()}的吗？认出后可以私信这个小号。`, '是TA', () => { D.cfg.altFound = true; bump('intim', 5); save(); render(); toast('你发现了TA的小号'); }); return; }
+    if (d.chao) { S.chaoMode = d.chao; render(); return; }
+    if (d.sign !== undefined) { const y = new Date(Date.now() - 864e5); const yk = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate(); D.me.signDays = D.me.signed === yk ? (D.me.signDays || 0) + 1 : 1; D.me.signed = today(); D.me.coins += 20 + Math.min(50, D.me.signDays * 5); addExp(5, '签到'); save(); render(); toast(`签到成功，连续 ${D.me.signDays} 天，星币 +${20 + Math.min(50, D.me.signDays * 5)}`); return; }
+    if (d.fund) { const p = D.hyh && D.hyh.projects.find(x => x.id === d.fund); if (!p) return; sheet('集资 · ' + p.name, `<p class="hint">星币余额 ${D.me.coins}（1 币 = ¥1）</p><div class="btns">${[10, 52, 100, 520, 1314].map(n => `<button class="btn gh" data-amt="${n}">¥${n}</button>`).join('')}</div>`, b => { b.onclick = ev => { const a = ev.target.closest('[data-amt]'); if (!a) return; const n = +a.dataset.amt; if (n > D.me.coins) return toast('星币不够，去签到或做数据'); D.me.coins -= n; p.raised += n; p.mine += n; D.hyh.myTotal = (D.hyh.myTotal || 0) + n; addExp(Math.ceil(n / 10), '集资'); if (n >= 520) bump('expose', 3); save(); closeSheet(); render(); toast(`集资 ¥${n} 成功`); }; }); return; }
+    if (d.data !== undefined) { const gain = rnd(8, 25); D.me.coins += gain; addExp(4, '做数据'); D.L.charts.forEach(c => { const l = c.list || []; const i = l.findIndex(r => r.me); if (i > 0 && Math.random() < 0.35) { [l[i - 1], l[i]] = [l[i], l[i - 1]]; } }); save(); render(); toast(`做完一轮数据，星币 +${gain}`); return; }
+    if (d.thr) { push({ t: 'thr', id: 't' + d.thr, tid: d.thr }); return; }
+    if (d.thrSend) { const i = $('#thin'); const v = i && i.value.trim(); if (!v) return; i.value = ''; const t = D.L.gossip.find(x => x.id === d.thrSend); if (!t) return; t.floors = t.floors || []; t.floors.push({ au: '匿名用户', txt: v, me: 1 }); drawPage(); await safe(async () => { const j = await ai(`八卦帖【${t.title}】${clip(t.txt, 300)}\n楼层：${t.floors.slice(-8).map(f => `${f.au}：${f.txt}`).join(' / ')}\n有人刚回帖：「${v}」。生成 4 条新楼层回应。\n输出：{"floors":[{"au":"","txt":""}]}`, '等回帖'); t.floors.push(...(j.floors || [])); save(); })(); return; }
+    if (d.live) { push({ t: 'live', id: 'lv' + d.live, lid: d.live }); return; }
+    if (d.liveMore) { const L = D.L.live.find(x => x.id === d.liveMore); if (L) await safe(GEN.liveMore)(L); return; }
+    if (d.liveSend) { const i = $('#lvin'); const v = i && i.value.trim(); if (!v) return; i.value = ''; const L = D.L.live.find(x => x.id === d.liveSend); if (!L) return; L.lines.push(idolIsUser() ? { w: 'idol', au: idolName(), txt: v } : { w: 'dm', au: myNick(), txt: v, me: 1 }); drawPage(); if (!idolIsUser()) addExp(1); await safe(GEN.liveMore)(L, v); return; }
+    if (d.gift) { const L = D.L.live.find(x => x.id === d.gift); if (!L) return; sheet('送礼物', `<p class="hint">星币 ${D.me.coins}</p><div class="btns">${[['荧光棒', 1], ['小心心', 10], ['告白气球', 52], ['星河', 188], ['嘉年华', 520]].map(([n, c]) => `<button class="btn gh" data-g="${n}" data-c="${c}">${n} ${c}</button>`).join('')}</div>`, b => { b.onclick = ev => { const x = ev.target.closest('[data-g]'); if (!x) return; const c = +x.dataset.c; if (c > D.me.coins) return toast('星币不够'); D.me.coins -= c; closeSheet(); L.lines.push({ w: 'gift', au: myNick(), txt: '送出 ' + x.dataset.g }); addExp(Math.ceil(c / 8), '送礼'); if (c >= 188) bump('expose', 2); drawPage(); safe(GEN.liveMore)(L, '[礼物]' + x.dataset.g); }; }); return; }
+    if (d.show) { push({ t: 'show', id: 's' + d.show, eid: d.show }); return; }
+    if (d.act === 'encounter') { closeSheet(); await safe(async () => { const s = await GEN.encounter(); push({ t: 'story', id: 'st' + s.id, sid: s.id }); })(); return; }
+    if (d.act === 'award') { closeSheet(); await safe(async () => { const s = await GEN.award(); push({ t: 'story', id: 'st' + s.id, sid: s.id }); })(); return; }
+    if (d.act === 'stories') { push({ t: 'stories', id: 'stories' }); return; }
+    if (d.story) { push({ t: 'story', id: 'st' + d.story, sid: d.story }); return; }
+    if (d.act === 'favs') { push({ t: 'favs', id: 'favs' }); return; }
+    if (d.act === 'shots') { push({ t: 'shots', id: 'shots' }); return; }
+    if (d.act === 'inv') { push({ t: 'inv', id: 'inv' }); return; }
+    if (d.act === 'gacha') { if (D.me.coins < 30) return toast('星币不够'); D.me.coins -= 30; const r = Math.random(); const rare = r < 0.03 ? 'SSR·签名' : r < 0.15 ? 'SR·闪卡' : r < 0.45 ? 'R' : 'N'; const looks = ['舞台直拍', '自拍', '机场图', '练习室', '睡衣', '生日限定', '眼镜', '侧脸', '背影', '比心']; const it = { name: `${idolName()} 小卡·${looks[rnd(0, looks.length - 1)]}`, type: '小卡', rare, desc: '' }; D.me.inv.unshift(it); addExp(2); save(); render(); sheet('抽到了', `<div style="text-align:center;padding:10px"><div style="font-size:64px">🃏</div><b>${esc(it.name)}</b><div><span class="tag pk">${rare}</span></div></div><div class="btns" style="justify-content:center"><button class="btn" data-act="gacha">再抽一次</button></div>`); return; }
+    if (d.buy) { const x = D.L.shop.find(y => y.id === d.buy); if (!x) return; const c = +x.price || 0; if (c > D.me.coins) return toast('星币不够，去签到、做数据'); D.me.coins -= c; D.me.inv.unshift({ name: x.name, type: x.type, desc: x.desc }); addExp(Math.ceil(c / 15), '买周边'); save(); render(); toast('已买下：' + x.name); return; }
+    if (d.act === 'reset') { confirmBox('清空数据', '这张卡的微博、私信、等级都会清空，设置保留。', '清空', () => { const cfg = D.cfg; D = blank(); D.cfg = cfg; save(); S.stack = []; $('#page')?.remove(); render(); toast('已清空'); }); return; }
+    if (d.dm) { push({ t: 'dm', id: 'dm' + d.dm, k: d.dm }); return; }
+    if (d.dmSend) { const i = $('#dmin'); const v = i && i.value.trim(); if (!v) return; i.value = ''; await safe(dmSend)(d.dmSend, v); return; }
+    if (d.dmWait) { await safe(dmSend)(d.dmWait, ''); return; }
+    if (d.pchat) { push({ t: 'pchat', id: 'pc' + d.pchat, i: +d.pchat }); return; }
+    if (d.evmenu !== undefined) { evMenu(); return; }
+    if (d.ev) { closeSheet(); const k = d.ev; confirmBox(EVENTS[k].n, EVENTS[k].d + '。确定触发？', '触发', () => { S.stack = []; $('#page')?.remove(); runEvent(k); }); return; }
+    if (d.idol) { readSettings(); if (D.cfg.idolWho !== d.idol) { D.cfg.idolWho = d.idol; D.cfg.altNick = ''; D.cfg.altFound = false; D.L.alt = []; toast('已切换。旧的微博还在，想重来可以在「我」里清空这张卡的数据', 3500); } save(); drawPage(); return; }
+    if (d.mode) { readSettings(); SET.set({ mode: d.mode }); drawPage(); return; }
+    if (d.thm) { SET.set({ theme: d.thm }); document.documentElement.dataset.theme = d.thm === 'dark' ? 'dark' : ''; localStorage.setItem('xb-theme', d.thm); drawPage(); return; }
+    if (d.grpAdd !== undefined) { readSettings(); D.cfg.group.push({ name: '', desc: '', img: '' }); drawPage(); return; }
+    if (d.grpDel) { readSettings(); D.cfg.group.splice(+d.grpDel, 1); save(); drawPage(); return; }
+    if (d.pull !== undefined) { pullModels(); return; }
+    if (d.pick) { const i = $('#a-model'); if (i) i.value = d.pick; SET.set({ model: d.pick }); toast('已选 ' + d.pick); return; }
+    if (d.test !== undefined) { readSettings(); toast('测试中…', 8000); try { const j = await ai('输出 {"ok":"一句不超过10个字的问候"}', '测试'); toast('能用：' + (j.ok || JSON.stringify(j)).slice(0, 30), 3500); } catch (er) { toast(er.message || String(er), 5000); } return; }
+    if (d.saveSet !== undefined) { readSettings(); toast('已保存'); pop(); return; }
+    if (T.matches('[data-post]') && !e.target.closest('button')) { push({ t: 'post', id: 'p' + d.post, pid: d.post }); return; }
+});
+document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    const id = e.target.id; const map = { cmin: '[data-send-cm]', dmin: '[data-dm-send]', lvin: '[data-live-send]', thin: '[data-thr-send]', gin: '[data-g-send]' };
+    if (map[id]) { e.preventDefault(); const b = $(map[id]); b && b.click(); }
+});
+// 群聊输入栏（单独放在群聊页底部）
+const _render = render;
+render = function () {
+    _render();
+    $('#gbar')?.remove();
+    if (S.tab === 'msg' && S.sub.msg === 'group' && !S.stack.length) {
+        const bar = document.createElement('div'); bar.id = 'gbar'; bar.className = 'inbar';
+        bar.innerHTML = `<input id="gin" placeholder="以「${esc(myNick())}」在群里说…"><button class="btn sm gh" data-g-more>刷新</button><button class="btn sm" data-g-send>发送</button>`;
+        document.getElementById('app').insertBefore(bar, $('#nav'));
+        const m = $('#main'); m.scrollTop = m.scrollHeight;
+    }
+};
+document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-g-send],[data-g-more]'); if (!b) return;
+    if (b.dataset.gSend !== undefined) { const i = $('#gin'); const v = i && i.value.trim(); if (!v) return; i.value = ''; D.group.push({ au: myNick(), txt: v, time: Date.now() }); render(); if (!idolIsUser()) addExp(1); await safe(GEN.group)(v); }
+    else await safe(GEN.group)();
+});
+
+// 小窗里长按约半秒不动 → 关掉小窗（同捡手机）
+(() => {
+    let t = 0, sx = 0, sy = 0, fired = false;
+    const isMini = () => { try { return P.XingboST.isMini(); } catch (e) { return false; } };
+    const cancel = () => { clearTimeout(t); t = 0; };
+    document.addEventListener('pointerdown', e => { if (!isMini()) return; fired = false; sx = e.clientX; sy = e.clientY; cancel(); t = setTimeout(() => { t = 0; if (!isMini()) return; fired = true; try { P.XingboST.miniClose(); } catch (er) { /* */ } }, 600); }, true);
+    document.addEventListener('pointermove', e => { if (t && Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 8) cancel(); }, true);
+    ['pointerup', 'pointercancel'].forEach(k => document.addEventListener(k, cancel, true));
+    ['click', 'contextmenu'].forEach(k => document.addEventListener(k, e => { if (fired) { e.preventDefault(); e.stopPropagation(); if (k === 'click') fired = false; } }, true));
+})();
+
+/* ================= 对外 ================= */
+async function refresh() {
+    if (curKey() !== KEY) { await load(); S.stack = []; $('#page')?.remove(); }
+    const th = SET.get().theme; document.documentElement.dataset.theme = th === 'dark' ? 'dark' : '';
+    render();
+}
+window.XB = {
+    state: () => ({ state: S.busy ? 'run' : 'idle', done: S.done }),
+    refresh,
+    open: async tab => { await refresh(); if (tab && TABS.some(t => t.k === tab)) { S.tab = tab; render(); } },
+};
+(async () => { await load(); await refresh(); })();
+</script>
+</body>
+</html>
